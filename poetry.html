@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高三语文一轮复习 · 古代诗歌精读讲义</title>
+<style>
+  :root{
+    --paper:#faf7f1;
+    --paper-2:#f3ecdf;
+    --ink:#1f1c18;
+    --ink-2:#4a443c;
+    --ink-3:#8a8177;
+    --rule:#ddd3c4;
+    --cinnabar:#a03b28;
+    --deep:#821c12;
+    --wash:#f2ece0;
+    --fs:18px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;display:flex;min-height:100vh;
+    background:var(--paper);color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",SimSun,serif;
+    font-size:var(--fs);line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .toolbar{
+    position:fixed;top:14px;right:18px;z-index:50;
+    display:flex;align-items:center;gap:2px;
+    background:var(--paper);
+    border:1px solid var(--rule);border-radius:999px;
+    padding:4px 6px;
+    box-shadow:0 1px 4px rgba(31,28,24,.10);
+  }
+  .toolbar button{
+    border:none;background:transparent;cursor:pointer;
+    font-family:inherit;color:var(--ink-2);
+    font-size:13px;line-height:1;padding:6px 9px;border-radius:999px;
+  }
+  .toolbar button:hover{background:var(--wash);color:var(--deep)}
+  .toolbar .lbl{
+    font-size:11.5px;color:var(--ink-3);min-width:40px;text-align:center;
+    letter-spacing:.02em;
+  }
+  .toolbar .div{width:1px;height:16px;background:var(--rule);margin:0 3px}
+
+  aside{
+    width:266px;flex:0 0 266px;
+    position:sticky;top:0;height:100vh;overflow-y:auto;
+    background:var(--paper-2);
+    border-right:1px solid var(--rule);
+    padding:34px 0 28px;
+  }
+  .brand{padding:0 22px 18px;border-bottom:1px solid var(--rule);margin-bottom:10px}
+  .brand .k{font-size:.63em;letter-spacing:.2em;color:var(--ink-3);margin-bottom:8px}
+  .brand h1{
+    font-family:"Kaiti SC",KaiTi,"楷体",serif;
+    font-size:1.16em;font-weight:400;letter-spacing:.04em;margin:0;line-height:1.5;
+  }
+  .brand .s{font-size:.65em;color:var(--ink-3);margin-top:6px}
+
+  .tlist{margin:0;padding:0;list-style:none}
+  .toc-item{
+    display:flex;gap:8px;align-items:flex-start;
+    padding:10px 20px 10px 16px;cursor:pointer;
+    border-left:3px solid transparent;
+    transition:background .15s ease,border-color .15s ease;
+  }
+  .toc-item .n{flex:none;font-size:.6em;color:var(--ink-3);letter-spacing:.06em;padding-top:5px}
+  .toc-item .tt{font-size:.8em;line-height:1.5;color:var(--ink-2)}
+  .toc-item .tt small{display:block;font-size:.78em;color:var(--ink-3);margin-top:2px}
+  .toc-item:hover{background:rgba(130,28,18,.05)}
+  .toc-item.on{border-left-color:var(--deep);background:rgba(130,28,18,.07)}
+  .toc-item.on .tt,.toc-item.on .n{color:var(--deep)}
+  .toc-extra{padding:16px 20px 0;border-top:1px solid var(--rule);margin-top:14px}
+  .toc-extra div{font-size:.62em;color:var(--ink-3);line-height:1.85}
+
+  main{flex:1;min-width:0;padding:52px 46px 110px}
+  .inner{max-width:800px;margin:0 auto}
+
+  section.poem{display:none}
+  section.poem.on{display:block}
+  .ph{border-bottom:2px solid var(--ink);padding-bottom:13px;margin-bottom:6px}
+  .ph .tagline{font-size:.62em;letter-spacing:.18em;color:var(--deep);margin-bottom:9px}
+  .ph h2{
+    font-family:"Kaiti SC",KaiTi,"楷体",serif;
+    font-size:1.5em;font-weight:400;margin:0;letter-spacing:.04em;line-height:1.4;
+  }
+  .ph .by{font-size:.7em;color:var(--ink-3);margin-top:7px;letter-spacing:.06em}
+
+  .intro{font-size:.78em;color:var(--ink-2);margin:13px 0 22px}
+  .intro em{font-style:normal;color:var(--deep)}
+
+  h3{
+    font-size:.75em;font-weight:400;letter-spacing:.18em;
+    color:var(--deep);margin:32px 0 12px;
+    display:flex;align-items:center;gap:10px;
+  }
+  h3::after{content:"";flex:1;height:1px;background:var(--rule)}
+
+  .hint{
+    font-size:.66em;color:var(--ink-3);
+    margin:0 0 10px;text-align:center;letter-spacing:.02em;
+  }
+  .hint b{font-weight:400;color:var(--deep)}
+
+  .origin{
+    margin:0;padding:20px 14px 18px;
+    background:var(--wash);
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  }
+  .ol{
+    margin:0 0 2px;text-align:center;
+    font-family:"Kaiti SC",KaiTi,"楷体",serif;
+    font-size:1.02em;line-height:2.1;letter-spacing:.03em;
+    color:var(--ink);
+  }
+  .ol:last-child{margin-bottom:0}
+  .ptitle{
+    text-align:center;
+    font-family:"Kaiti SC",KaiTi,"楷体",serif;
+    font-size:.8em;letter-spacing:.16em;color:var(--ink-3);
+    margin:4px 0 6px;
+  }
+  .ptitle:not(:first-child){margin-top:18px}
+
+  .n{white-space:nowrap}
+  .w{
+    cursor:pointer;
+    border-bottom:1px dotted rgba(130,28,18,.40);
+    padding:0 1px;
+    transition:background .12s ease,color .12s ease;
+  }
+  .w:hover{background:rgba(130,28,18,.09);color:var(--deep)}
+  .n.open .w{
+    color:var(--deep);
+    background:rgba(130,28,18,.07);
+    border-bottom-color:transparent;
+  }
+
+  .gl{
+    display:none;
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",SimSun,serif;
+    font-size:1em;line-height:inherit;
+    letter-spacing:0;
+  }
+  .n.open .gl{display:inline}
+  .gl::before{content:"（";color:var(--ink-3)}
+  .gl::after{content:"）";color:var(--ink-3)}
+  .gl i{
+    font-style:normal;color:var(--deep);
+    text-decoration:underline;
+    text-decoration-thickness:1px;
+    text-underline-offset:4px;
+    text-decoration-color:rgba(130,28,18,.55);
+  }
+
+  .q{margin:0 0 4px;font-size:.82em;line-height:1.85;color:var(--ink-2)}
+  .qno{color:var(--ink);margin:0 0 6px;display:flex;gap:7px;align-items:baseline;font-size:1.02em}
+  .qno b{font-weight:400;color:var(--deep);flex:none}
+  .op{padding-left:22px;text-indent:-22px;margin:0 0 2px;font-size:.96em}
+  .qgap{height:1px;background:var(--rule);margin:20px 0}
+
+  details.acc{
+    margin:8px 0 0;background:var(--wash);
+    border-left:3px solid var(--deep);
+    border-radius:0 2px 2px 0;
+  }
+  details.acc summary{
+    cursor:pointer;list-style:none;
+    padding:9px 15px;font-size:.78em;color:var(--deep);
+    letter-spacing:.06em;user-select:none;
+    display:flex;align-items:center;gap:8px;
+  }
+  details.acc summary::-webkit-details-marker{display:none}
+  details.acc summary::before{
+    content:"";flex:none;width:0;height:0;
+    border-left:6px solid var(--deep);
+    border-top:4px solid transparent;border-bottom:4px solid transparent;
+    transition:transform .15s ease;
+  }
+  details.acc[open] summary::before{transform:rotate(90deg)}
+  details.acc summary:hover{background:rgba(130,28,18,.05)}
+  .dbody{padding:0 16px 15px;font-size:.8em;line-height:1.95;color:var(--ink-2)}
+  .dbody p{margin:0 0 9px;text-indent:0}
+  .dbody p:last-child{margin-bottom:0}
+  .dbody .lab{color:var(--ink)}
+  .hl{font-style:normal;color:var(--deep)}
+  .ok{color:var(--deep)}
+  .ansline{display:flex;gap:9px;margin:0 0 10px}
+  .ansline>b{
+    flex:none;font-weight:400;color:#fff;background:var(--deep);
+    font-size:.92em;padding:0 7px;border-radius:2px;
+  }
+  .ansline>span{flex:1;min-width:0}
+  .subrule{margin:14px 0 0;padding-top:11px;border-top:1px dashed var(--rule)}
+  .subrule .t{color:var(--deep);display:block;margin-bottom:5px;letter-spacing:.04em}
+  .subrule ol{margin:0;padding-left:19px}
+  .subrule li{margin-bottom:5px}
+
+  .trans p{margin:0 0 10px;font-size:.88em;line-height:2;text-indent:2em}
+  .trans p b{font-weight:400;color:var(--deep)}
+
+  @media (max-width:900px){
+    body{display:block}
+    aside{
+      width:auto;flex:none;position:static;height:auto;
+      border-right:none;border-bottom:1px solid var(--rule);padding:20px 0 12px;
+    }
+    .brand{padding:0 18px 12px}
+    .tlist{display:flex;overflow-x:auto;padding:0 10px 4px;gap:2px}
+    .toc-item{border-left:none;border-bottom:3px solid transparent;padding:8px 12px;white-space:nowrap}
+    .toc-item.on{border-left:none;border-bottom-color:var(--deep)}
+    .toc-item .tt small{display:none}
+    .toc-extra{display:none}
+    main{padding:28px 18px 70px}
+    .toolbar{top:auto;bottom:16px;right:16px}
+  }
+
+  @page{size:A4;margin:15mm 13mm}
+  @media print{
+    body{display:block;background:#fff;font-size:11.5pt}
+    aside,.toolbar,.hint{display:none}
+    main{padding:0}
+    .inner{max-width:none}
+    section.poem{display:block !important;page-break-before:always}
+    section.poem:first-of-type{page-break-before:auto}
+    .origin,.dbody,details.acc{background:#f7f3ea}
+    .n .gl{display:inline}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button type="button" id="dec" title="缩小字号">A−</button>
+  <span class="lbl" id="fsLabel">100%</span>
+  <button type="button" id="inc" title="放大字号">A+</button>
+  <span class="div"></span>
+  <button type="button" id="reset" title="恢复默认字号">默认</button>
+</div>
+
+<aside>
+  <div class="brand">
+    <div class="k">高 三 语 文 · 一 轮 复 习</div>
+    <h1>古代诗歌精读讲义</h1>
+    <div class="s">原文随文注 · 题目 · 解析</div>
+  </div>
+
+  <ul class="tlist">
+    <li class="toc-item on" data-go="p1"><span class="n">001</span><span class="tt">和南丰先生出山之作<small>2021·全国甲卷</small></span></li>
+    <li class="toc-item" data-go="p2"><span class="n">002</span><span class="tt">喜吴山人过访村居<small>2025·上海卷</small></span></li>
+    <li class="toc-item" data-go="p3"><span class="n">003</span><span class="tt">苦笋<small>2020·全国Ⅲ卷</small></span></li>
+    <li class="toc-item" data-go="p4"><span class="n">004</span><span class="tt">画眉鸟 · 画眉禽<small>2022·全国甲卷</small></span></li>
+    <li class="toc-item" data-go="p5"><span class="n">005</span><span class="tt">病柏<small>2022·北京卷</small></span></li>
+    <li class="toc-item" data-go="p6"><span class="n">006</span><span class="tt">马诗二十三首（选四）<small>2024·北京卷</small></span></li>
+    <li class="toc-item" data-go="p7"><span class="n">007</span><span class="tt">水龙吟 · 雁<small>2026·北京卷</small></span></li>
+    <li class="toc-item" data-go="p8"><span class="n">008</span><span class="tt">赠别郑炼赴襄阳<small>2020·新高考Ⅰ卷</small></span></li>
+    <li class="toc-item" data-go="p9"><span class="n">009</span><span class="tt">寄东鲁二稚子<small>2020·北京卷</small></span></li>
+    <li class="toc-item" data-go="p10"><span class="n">010</span><span class="tt">念奴娇 · 梅词<small>2021·天津卷</small></span></li>
+    <li class="toc-item" data-go="p11"><span class="n">011</span><span class="tt">送友人游蜀 · 送人入蜀<small>补充篇 · 双诗比较</small></span></li>
+    <li class="toc-item" data-go="p12"><span class="n">012</span><span class="tt">江上（二首）<small>2025·深二模</small></span></li>
+    <li class="toc-item" data-go="p13"><span class="n">013</span><span class="tt">送古壶与人<small>晚测题 · 古诗鉴赏</small></span></li>
+  </ul>
+
+  <div class="toc-extra">
+    <div>原文中带虚线词语可点击，注释随即以括号形式展开。</div>
+  </div>
+</aside>
+
+<main>
+<div class="inner">
+
+<section class="poem on" id="p1">
+  <div class="ph">
+    <div class="tagline">２ ０ ２ １ · 全 国 甲 卷</div>
+    <h2>和南丰先生出山之作</h2>
+    <div class="by">宋 · 陈师道</div>
+  </div>
+  <p class="intro">南丰先生即曾巩，陈师道敬重仰慕的师长。诗写曾巩出山，<em>既慕隐逸之自在，又不能忘情于世</em>，遂“起为苍生”。</p>
+
+  <h3>原 文 · 随 文 注</h3>
+  <p class="hint">点击带<b>虚线</b>的词语，即在其后就地弹出括号注释；再点一次收起。</p>
+  <div class="origin">
+    <p class="ol">
+      <span class="n"><span class="w">侧径</span><span class="gl"><i>狭窄的小路</i></span></span><span class="n"><span class="w">篮舆</span><span class="gl"><i>竹轿</i></span></span><span class="n"><span class="w">两眼明</span><span class="gl"><i>眼目清明，眼界开朗</i></span></span>，出山犹带<span class="n"><span class="w">骨毛清</span><span class="gl"><i>超凡脱俗，有神仙之姿</i></span></span>。
+    </p>
+    <p class="ol">
+      白云笑我还<span class="n"><span class="w">多事</span><span class="gl"><i>多管闲事，指涉足仕途世事</i></span></span>，流水随人<span class="n"><span class="w">合</span><span class="gl"><i>应该、理当</i></span></span>有情。
+    </p>
+    <p class="ol">
+      不及鸟飞<span class="n"><span class="w">浑</span><span class="gl"><i>全、简直</i></span></span>自在，羡他僧住便<span class="n"><span class="w">平生</span><span class="gl"><i>安度此生</i></span></span>。
+    </p>
+    <p class="ol">
+      未能与世全无意，起为苍生试<span class="n"><span class="w">一鸣</span><span class="gl"><i>一展抱负，语出“一鸣惊人”</i></span></span>。
+    </p>
+  </div>
+
+  <h3>白 话 译 文</h3>
+  <div class="trans">
+    <p>坐着竹轿行在狭窄的山路上，两眼为之一亮；出了山，身上还带着山中的一股清逸之气，像神仙一般脱俗。白云笑我此番出山还是多管闲事，流水一路随人而行，倒该是懂得人情的。</p>
+    <p>我不如飞鸟那样全然自在，真羡慕山里的僧人，住在此处便可安度一生。可我终究不能对世事全无情意，于是起身出山，为天下苍生试着鸣一声。</p>
+  </div>
+
+  <h3>题 目</h3>
+
+  <div class="q">
+    <p class="qno"><b>14</b><span>下列对这首诗的理解和赏析，不正确的一项是（3分）</span></p>
+    <p class="op">A．出山之初的曾巩，展现出来的是一个明净爽利、风骨秀异的高士形象。</p>
+    <p class="op">B．颔联两句使用拟人的修辞手法，表现白云和流水对于曾巩出山的态度。</p>
+    <p class="op">C．住在山中的僧人虽然不能像飞鸟一样自由自在，但其生活也令人羡慕。</p>
+    <p class="op">D．陈师道在诗中书写了曾巩的人生志趣与处世情怀，笔端饱含敬佩之情。</p>
+  </div>
+
+  <details class="acc">
+    <summary>选择题解析（四个选项逐一辨析）</summary>
+    <div class="dbody">
+      <p><span class="lab">【答案】</span><span class="ok">C</span></p>
+      <p><span class="lab">A　正确。</span>首联“<span class="hl">两眼明</span>”写出山时眼目清明、心境朗彻；“<span class="hl">骨毛清</span>”写气质清逸、脱俗近仙。一外一内，正合成“明净爽利、风骨秀异”的高士形象。</p>
+      <p><span class="lab">B　正确。</span>“白云<span class="hl">笑</span>我”“流水<span class="hl">随</span>人”皆以人情写物，是<span class="hl">拟人</span>。“笑我还多事”是白云对出山<span class="hl">不以为然</span>的态度，“随人”“合有情”是流水对出山<span class="hl">相送有情</span>的态度。一讥一慰，正见诗人心中去留之矛盾。</p>
+      <p><span class="lab">C　错误。</span>“不及鸟飞浑自在，羡他僧住便平生”两句的<span class="hl">主语都是“我”</span>（诗人代曾巩自道）：<span class="hl">我不如飞鸟</span>那样全然自在；<span class="hl">我羡慕僧人</span>住此便可安度一生。选项把前句主语偷换成“僧人”，又添出“僧人不能像飞鸟一样自由自在”之意，<span class="hl">与原意正好相反</span>——僧人恰是被羡慕的对象，而非被贬低的对象。</p>
+      <p><span class="lab">D　正确。</span>全诗借“出山”一事写曾巩的志趣与处世：慕隐而不忘世，终以“为苍生”自任。末句“<span class="hl">起为苍生试一鸣</span>”见其济世情怀，也见陈师道对师长的敬重。</p>
+      <p><span class="lab">【方法提示】</span>此题错项属“<span class="hl">偷换主语</span>”型。凡遇“不及”“不如”“羡”一类比较句，先回原诗确认<span class="hl">谁不如谁</span>，主语一错，句意全反。</p>
+    </div>
+  </details>
+
+  <div class="qgap"></div>
+
+  <div class="q">
+    <p class="qno"><b>15</b><span>在陈师道看来，曾巩是如何处理“仕”与“隐”的关系的？请简要分析。（6分）</span></p>
+  </div>
+
+  <details class="acc">
+    <summary>标准答案与补充细则（点击展开）</summary>
+    <div class="dbody">
+      <div class="ansline"><b>答案</b><span>①在曾巩那里，仕与隐并非截然对立，而是可以<span class="hl">兼容于一身</span>的；②曾巩<span class="hl">向往离世高蹈、超凡脱俗</span>，但他又<span class="hl">不能忘情于天下苍生</span>，愿意承担社会责任，有深厚的<span class="hl">济世情怀</span>。</span></div>
+
+      <div class="subrule">
+        <span class="t">补充细则（评分操作层面）</span>
+        <ol>
+          <li>第①点必须出现<span class="hl">“不对立”“兼容”“并存”“统一”</span>一类判断词，得 2 分；若答成“先隐居、后出仕”的<span class="hl">先后割裂</span>，视为未答。</li>
+          <li>第②点须<span class="hl">两面俱全</span>：一面“向往隐逸超脱”（对应“骨毛清”“羡他僧住”“不及鸟飞”），一面“不忘苍生、志在济世”（对应“未能与世全无意”“起为苍生”），各 2 分，<span class="hl">只答一面减半</span>。</li>
+          <li>若答出“<span class="hl">以隐者之心行济世之事</span>”“隐是性情底色，仕是责任担当”，可视作对①②的整合表述，正常给满分。</li>
+          <li>“结合诗句”是得分前提：答“兼容”须挂住“骨毛清／羡僧住”与“起为苍生”两处原文，<span class="hl">纯作空论易被判无效</span>。</li>
+          <li>答“他不愿做官却被逼出仕”属误读，<span class="hl">不给分</span>——“未能与世全无意”是主动的“放不下”，不是被动“被逼”。</li>
+        </ol>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section class="poem" id="p2">
+  <div class="ph">
+    <div class="tagline">２ ０ ２ ５ · 上 海 卷</div>
+    <h2>喜吴山人过访村居</h2>
+    <div class="by">明 · 王世贞</div>
+  </div>
+  <p class="intro">王世贞为明“后七子”领袖。诗写边地苍凉、垂老漂泊，而以狂放之态出之，末联直吐归隐之愿，前人评为<em>“率情真性”</em>。</p>
+
+  <h3>原 文 · 随 文 注</h3>
+  <p class="hint">点击带<b>虚线</b>的词语，即在其后就地弹出括号注释；再点一次收起。</p>
+  <div class="origin">
+    <p class="ol">
+      出塞吹<span class="n"><span class="w">笳</span><span class="gl"><i>胡笳，边塞军乐</i></span></span>马上听，<span class="n"><span class="w">蓟原</span><span class="gl"><i>蓟州一带原野，明时为边地</i></span></span>春草又凋零。
+    </p>
+    <p class="ol">
+      相逢门巷<span class="n"><span class="w">淹</span><span class="gl"><i>久留、滞留</i></span></span><span class="n"><span class="w">今雨</span><span class="gl"><i>新交的朋友</i></span></span>，垂老江湖<span class="n"><span class="w">混岁星</span><span class="gl"><i>混迹人间如岁星久谪，谓岁月蹉跎</i></span></span>。
+    </p>
+    <p class="ol">
+      醉后放歌<span class="n"><span class="w">双眼白</span><span class="gl"><i>以白眼睨世，示轻蔑世俗</i></span></span>，愁时<span class="n"><span class="w">拂袖</span><span class="gl"><i>甩袖而去，示决绝不屑</i></span></span>万山青。
+    </p>
+    <p class="ol">
+      <span class="n"><span class="w">何当</span><span class="gl"><i>何时才能</i></span></span>谢却人间累，<span class="n"><span class="w">五两</span><span class="gl"><i>古测风器，代指行船</i></span></span><span class="n"><span class="w">追携</span><span class="gl"><i>相伴同游</i></span></span>下洞庭。
+    </p>
+  </div>
+
+  <h3>白 话 译 文</h3>
+  <div class="trans">
+    <p>出塞的笳声，是在马背上听的；蓟州原野上的春草又已凋零。与你在门巷相逢，被新交的朋友留住了脚步；垂老之年漂泊江湖，混迹人间如岁星久谪。</p>
+    <p>醉后放声高歌，以白眼睨视世俗；愁来便拂袖而去，眼前唯有万山青翠。什么时候才能辞掉这人间的牵累，挂起测风之器、携你一同放舟直下洞庭。</p>
+  </div>
+
+  <h3>题 目</h3>
+
+  <div class="q">
+    <p class="qno"><b>12</b><span>下列对前两联的理解和赏析正确的一项是（　　）</span></p>
+    <p class="op">A．首联运用通感描摹了边塞风光、蓟原春草，写景细腻生动。</p>
+    <p class="op">B．颔联“淹”突出待客的热情，“混”道尽岁月蹉跎、人间沧桑。</p>
+    <p class="op">C．两联都以乐景衬哀情，情感丰富，人物形象塑造栩栩如生。</p>
+    <p class="op">D．两联写景、叙事、抒情、议论相结合，形成开阔恢宏的气势。</p>
+  </div>
+
+  <details class="acc">
+    <summary>选择题解析（四个选项逐一辨析）</summary>
+    <div class="dbody">
+      <p><span class="lab">【答案】</span><span class="ok">B</span></p>
+      <p><span class="lab">A　错误。</span>“出塞吹笳马上听”是<span class="hl">听觉</span>，“蓟原春草又凋零”是<span class="hl">视觉</span>，二者并列，属<span class="hl">视听结合</span>；通感是<span class="hl">不同感官之间的打通</span>（如“色如香”“声有色”），此处并未交叉，故“通感”不成立。又，“细腻生动”亦不合：笳声出塞、春草凋零，气象<span class="hl">苍凉阔大</span>，非细腻一路。</p>
+      <p><span class="lab">B　正确。</span>“<span class="hl">淹</span>”是久留、滞留，“淹今雨”谓因新交之友而<span class="hl">盘桓不忍去</span>，可见主人相待之殷勤，即“待客的热情”；“<span class="hl">混</span>”是混迹、沉沦，“垂老江湖混岁星”借东方朔为岁星下凡之典，写垂老仍漂泊人间，<span class="hl">岁月蹉跎、人世沧桑</span>尽在其中。二字炼字精当，解说准确。</p>
+      <p><span class="lab">C　错误。</span>“蓟原春草又凋零”是<span class="hl">哀景</span>，不是乐景，谈不上“以乐景衬哀情”；且“两联都以……”的概括与首联苍凉基调亦相悖。</p>
+      <p><span class="lab">D　错误。</span>前两联有写景（笳声、春草）、有叙事（相逢门巷）、有抒情（垂老江湖），但<span class="hl">并无议论</span>；“开阔恢宏”更不切，本诗基调是<span class="hl">苍凉沉郁</span>，不是雄浑恢宏。</p>
+      <p><span class="lab">【方法提示】</span>三个错项分别错在<span class="hl">术语误用</span>（通感）、<span class="hl">景情关系颠倒</span>（乐景）、<span class="hl">表达方式多算</span>（议论）。鉴赏题错误选项，多半就藏在这三处。</p>
+    </div>
+  </details>
+
+  <div class="qgap"></div>
+
+  <div class="q">
+    <p class="qno"><b>13</b><span>有人评价本诗“率情真性”，请结合后两联加以赏析。</span></p>
+  </div>
+
+  <details class="acc">
+    <summary>标准答案与补充细则（点击展开）</summary>
+    <div class="dbody">
+      <div class="ansline"><b>答案</b><span>率情真性，是本诗的风格特点，也是诗人真实情感与个性的写照。第三联以“<span class="hl">醉后放歌</span>”“<span class="hl">愁时拂袖</span>”两个动作表现了人物<span class="hl">傲视世俗、任性洒脱</span>的真性情。最后一联<span class="hl">直抒胸臆</span>，表达诗人<span class="hl">摆脱世俗牵累、与友人逍遥自得于山水之间</span>的渴望。</span></div>
+
+      <div class="subrule">
+        <span class="t">补充细则（评分操作层面）</span>
+        <ol>
+          <li>评分落点三段：<span class="hl">风格概括</span>（率情真性＝不加雕饰、一任真情）＋<span class="hl">第三联</span>（傲世洒脱）＋<span class="hl">第四联</span>（直抒归隐之愿），大致 1＋2＋2＋1 分。</li>
+          <li>“真”是本题的<span class="hl">命门</span>：须点出<span class="hl">不假掩饰、脱口而出</span>。若只罗列“豪放”“旷达”“乐观”而不落到“真／不掩饰”，风格分易失。</li>
+          <li>第三联必须抓住<span class="hl">“动作”</span>：放歌、白眼、拂袖——<span class="hl">以动作写性情</span>；“万山青”是景，景中见胸次，可作加分表述。</li>
+          <li>尾联要答出两层：<span class="hl">“何当”见急切</span>（厌世之深）、<span class="hl">“追携”见情谊</span>（与友同隐），只答“想归隐”不够完整。</li>
+          <li>答“这首诗语言通俗直白”属<span class="hl">以语言风格代替情感分析</span>，只能得风格分，<span class="hl">不能替代两联的具体赏析</span>。</li>
+        </ol>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section class="poem" id="p3">
+  <div class="ph">
+    <div class="tagline">２ ０ ２ ０ · 全 国 Ⅲ 卷</div>
+    <h2>苦笋</h2>
+    <div class="by">宋 · 陆游</div>
+  </div>
+  <p class="intro">咏物诗的标准样本：<em>咏物—比人—议论</em>三段推进。由盘中白笋之“耿介”“苦节”，联想到魏征，末以人才须养成作结。</p>
+
+  <h3>原 文 · 随 文 注</h3>
+  <p class="hint">点击带<b>虚线</b>的词语，即在其后就地弹出括号注释；再点一次收起。</p>
+  <div class="origin">
+    <p class="ol">
+      <span class="n"><span class="w">藜藿</span><span class="gl"><i>藜与藿，泛指粗劣饭菜</i></span></span>盘中忽眼明，<span class="n"><span class="w">骈头</span><span class="gl"><i>并头、成双</i></span></span><span class="n"><span class="w">脱襁</span><span class="gl"><i>襁喻笋壳，剥去外壳</i></span></span>白玉婴。
+    </p>
+    <p class="ol">
+      极知<span class="n"><span class="w">耿介</span><span class="gl"><i>正直不阿、不同流俗</i></span></span><span class="n"><span class="w">种性</span><span class="gl"><i>种类本性</i></span></span>别，<span class="n"><span class="w">苦节</span><span class="gl"><i>双关：笋味之苦／苦守节操</i></span></span>乃与生俱生。
+    </p>
+    <p class="ol">
+      我见魏征<span class="n"><span class="w">殊媚妩</span><span class="gl"><i>格外妩媚可爱</i></span></span>，<span class="n"><span class="w">约束</span><span class="gl"><i>管束、吩咐</i></span></span>儿童勿多取。
+    </p>
+    <p class="ol">
+      人才自古要养成，放使<span class="n"><span class="w">干霄</span><span class="gl"><i>直上云霄</i></span></span><span class="n"><span class="w">战风雨</span><span class="gl"><i>与风雨搏斗，喻经受磨炼</i></span></span>。
+    </p>
+  </div>
+
+  <h3>白 话 译 文</h3>
+  <div class="trans">
+    <p>粗劣的饭菜盘中忽然让我眼前一亮，原来是一对并头而生、剥去外壳的白笋，像白玉般的婴儿。我深知它耿介的品性本是种类天差，那“苦节”是与生俱来的。</p>
+    <p>我看这苦笋，就像看魏征一样觉得它格外妩媚可爱，于是吩咐孩子们不要多采。人才自古以来都要靠培养，要放开手让它直上云霄，去与风雨搏斗。</p>
+  </div>
+
+  <h3>题 目</h3>
+
+  <div class="q">
+    <p class="qno"><b>14</b><span>下列对这首诗的理解和赏析，不正确的一项是（3分）</span></p>
+    <p class="op">A．诗人看到盘中摆放的一对剥去外皮的白笋，洁白鲜嫩，不禁眼前一亮。</p>
+    <p class="op">B．诗的三、四两句既是对苦笋的直接描写，又有所引申，使苦笋人格化。</p>
+    <p class="op">C．诗人虽然喜爱苦笋，但毕竟吃起来口感苦涩，所以吩咐不要过多取食。</p>
+    <p class="op">D．全诗以议论收尾，指出人才养成既需要发展空间，也要经受风雨磨炼。</p>
+  </div>
+
+  <details class="acc">
+    <summary>选择题解析（四个选项逐一辨析）</summary>
+    <div class="dbody">
+      <p><span class="lab">【答案】</span><span class="ok">C</span></p>
+      <p><span class="lab">A　正确。</span>“<span class="hl">骈头</span>”是并头、成双；“<span class="hl">脱襁</span>”以襁褓喻笋壳，即剥去外壳；“<span class="hl">白玉婴</span>”写其洁白鲜嫩如婴儿。与“忽眼明”相合，正是一对剥皮白笋令人眼前一亮。</p>
+      <p><span class="lab">B　正确。</span>“极知耿介种性别，苦节乃与生俱生”仍是写笋——味苦、节直、本性有别，是<span class="hl">直接描写</span>；但“<span class="hl">耿介</span>”“<span class="hl">苦节</span>”“<span class="hl">种性</span>”皆人格化用语，已由物及人，故又“有所引申”。</p>
+      <p><span class="lab">C　错误。</span>“约束儿童勿多取”的原因，是诗人把苦笋看作<span class="hl">魏征一类的人才</span>——敬其耿介、爱其妩媚，故<span class="hl">不忍多采</span>，是<span class="hl">惜才</span>之意。全诗自首至尾<span class="hl">无一字言及口感</span>，“毕竟吃起来苦涩”是对诗意的臆补，把“惜才”误读成了“嫌苦”。</p>
+      <p><span class="lab">D　正确。</span>尾联“人才自古要养成，放使干霄战风雨”纯为<span class="hl">议论</span>，且含两层：<span class="hl">“干霄”是发展空间</span>（养），<span class="hl">“战风雨”是磨炼</span>（成）。</p>
+      <p><span class="lab">【方法提示】</span>此题错项属“<span class="hl">无中生有＋因果错置</span>”：原诗原因未明说，选项自造了一个“口感苦涩”的因。凡见选项补出诗中<span class="hl">没有的原因</span>，须格外警惕。</p>
+    </div>
+  </details>
+
+  <div class="qgap"></div>
+
+  <div class="q">
+    <p class="qno"><b>15</b><span>诗人由苦笋联想到了魏征，这二者有何相似之处？请简要分析。（6分）</span></p>
+  </div>
+
+  <details class="acc">
+    <summary>标准答案与补充细则（点击展开）</summary>
+    <div class="dbody">
+      <div class="ansline"><b>答案</b><span>①历史上的魏征以“<span class="hl">犯颜直谏</span>”著称，其言行常常<span class="hl">令人难以接受</span>，好比苦笋的<span class="hl">滋味并不适口</span>；②苦笋与生俱来的“<span class="hl">苦节</span>”，象征“<span class="hl">耿介</span>”的性格，与魏征<span class="hl">方正的人格</span>相似，应该得到认可。</span></div>
+
+      <div class="subrule">
+        <span class="t">补充细则（评分操作层面）</span>
+        <ol>
+          <li>每点必须<span class="hl">“笋—人”双扣</span>：既说苦笋如何，又说魏征如何，再点出相通处。只说魏征、或只说苦笋，<span class="hl">该点不给分</span>。</li>
+          <li>第①点的相通处是<span class="hl">“苦／不适口”</span>：笋之苦 ↔ 谏言之逆耳难堪。答“都不讨人喜欢”亦可，但须落到“<span class="hl">逆耳</span>”而非“难吃”。</li>
+          <li>第②点的相通处是<span class="hl">“节／耿介”</span>：笋之直节 ↔ 魏征方正不阿。须答出“<span class="hl">与生俱来、本性如此</span>”之意，方为说透。</li>
+          <li>若能补出“二者皆是<span class="hl">人才</span>，须护养、须磨砺（干霄战风雨）”，属合理延伸，可作<span class="hl">加分项</span>，但<span class="hl">不能替代</span>前两点。</li>
+          <li>“都很苦”“都很瘦”一类<span class="hl">外形附会</span>不作答；把“殊媚妩”解为“长得很美”亦属误读，<span class="hl">不给分</span>。</li>
+        </ol>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section class="poem" id="p4">
+  <div class="ph">
+    <div class="tagline">２ ０ ２ ２ · 全 国 甲 卷</div>
+    <h2>画眉鸟 · 画眉禽</h2>
+    <div class="by">宋 · 欧阳修 ／ 文同</div>
+  </div>
+  <p class="intro">落点：<em>画眉鸟在两诗中的不同作用</em>。欧诗托物言志，鸟是“我”；文诗以声写境，鸟只一声。同题而两法，正是比较鉴赏的常考处。</p>
+
+  <h3>原 文 · 随 文 注</h3>
+  <p class="hint">点击带<b>虚线</b>的词语，即在其后就地弹出括号注释；再点一次收起。</p>
+  <div class="origin">
+    <div class="ptitle">画 眉 鸟　　欧 阳 修</div>
+    <p class="ol">百啭千声<span class="n"><span class="w">随意移</span><span class="gl"><i>任随心意自由飞动</i></span></span>，山花红紫树高低。</p>
+    <p class="ol">始知<span class="n"><span class="w">锁向金笼</span><span class="gl"><i>关在华美的鸟笼里，喻指束缚</i></span></span>听，不及林间<span class="n"><span class="w">自在啼</span><span class="gl"><i>自由自在地啼叫</i></span></span>。</p>
+    <div class="ptitle">画 眉 禽　　文 同</div>
+    <p class="ol"><span class="n"><span class="w">尽日</span><span class="gl"><i>整天</i></span></span>闲窗生<span class="n"><span class="w">好风</span><span class="gl"><i>宜人的清风</i></span></span>，一声初听下<span class="n"><span class="w">高笼</span><span class="gl"><i>高挂的鸟笼，鸣声自笼中传下</i></span></span>。</p>
+    <p class="ol"><span class="n"><span class="w">公庭事简</span><span class="gl"><i>官署公务清简</i></span></span>人皆散，如在<span class="n"><span class="w">千岩万壑</span><span class="gl"><i>深山幽谷，指山林自然之境</i></span></span>中。</p>
+  </div>
+
+  <h3>白 话 译 文</h3>
+  <div class="trans">
+    <p><b>画眉鸟</b>　画眉鸟在山林间随意飞动，千回百转地啼叫，山花红一片、紫一片，树木高高低低。这才知道，把它关在华美的金笼里听它啼叫，比不上在山林间自由自在地歌唱。</p>
+    <p><b>画眉禽</b>　整天坐在闲静的窗前，清风徐来；刚听到一声鸟鸣，是从高挂的笼中传下来的。官署里公事清简，人都散去了，听着这叫声，仿佛身处千岩万壑之间。</p>
+  </div>
+
+  <h3>题 目</h3>
+
+  <div class="q">
+    <p class="qno"><b>14</b><span>下列对这两首诗的理解和赏析，不正确的一项是（3分）</span></p>
+    <p class="op">A．欧诗和文诗题目大体相同，都是以画眉鸟作为直接描写对象的咏物诗。</p>
+    <p class="op">B．欧诗所写的画眉鸟在花木间自由飞行，文诗中的画眉鸟则在笼中饲养。</p>
+    <p class="op">C．欧诗认为鸟笼内外的画眉鸟，其鸣叫声有差别，而文诗对此并未涉及。</p>
+    <p class="op">D．欧诗中的“林间”与文诗中的“千岩万壑”具有大致相同的文化含意。</p>
+  </div>
+
+  <details class="acc">
+    <summary>选择题解析（四个选项逐一辨析）</summary>
+    <div class="dbody">
+      <p><span class="lab">【答案】</span><span class="ok">A</span></p>
+      <p><span class="lab">A　错误。</span>两诗题近而法异，<span class="hl">都不是“以画眉鸟为直接描写对象的咏物诗”</span>。欧诗前两句尚有描写，但全诗落点在“<span class="hl">始知</span>”二字后的议论——“锁向金笼”不如“林间自在”，鸟只是<span class="hl">载意之具</span>，属托物言志。文诗更不写鸟的形貌，只有“<span class="hl">一声</span>”，重心在听声之后的环境与心境，是<span class="hl">借声写境</span>。“都是……咏物诗”这一全称判断，两诗皆不能遍，故错。</p>
+      <p><span class="lab">B　正确。</span>欧诗“随意移”“山花红紫树高低”“林间自在啼”，鸟在山花林木间<span class="hl">自由飞行</span>；文诗“一声初听下<span class="hl">高笼</span>”，声自笼中传下，鸟在<span class="hl">笼中饲养</span>。对照分明。</p>
+      <p><span class="lab">C　正确。</span>欧诗明言“锁向金笼听，不及林间自在啼”，正是<span class="hl">笼内外鸣声（听感）有高下</span>；文诗只写一声入耳便“如在千岩万壑中”，<span class="hl">未作笼内笼外之声的比较</span>，说“并未涉及”是准确的。</p>
+      <p><span class="lab">D　正确。</span>“林间”与“千岩万壑”分属两诗，所指却同为<span class="hl">远离尘嚣、无拘无束的自然之境</span>。欧诗以之对“金笼”，文诗以之对“公庭”，取义一致。</p>
+      <p><span class="lab">【方法提示】</span>比较鉴赏题的错项，最爱在<span class="hl">概括语</span>上做手脚：凡见“都是”“都……”“两诗均……”一类全称判断，只需找出<span class="hl">一首不合</span>，即可判错。本题文诗明显不是咏物一路。</p>
+    </div>
+  </details>
+
+  <div class="qgap"></div>
+
+  <div class="q">
+    <p class="qno"><b>15</b><span>这两首诗中，画眉鸟所起的作用并不相同。请简要分析。（6分）</span></p>
+  </div>
+
+  <details class="acc">
+    <summary>标准答案与补充细则（点击展开）</summary>
+    <div class="dbody">
+      <div class="ansline"><b>答案</b><span>①欧诗中的画眉鸟寄托了诗人的感情，诗歌表面上是写鸟，实际上是写人，表达了诗人<span class="hl">对自由生活的向往和追求</span>。②文诗中画眉鸟的鸣叫声<span class="hl">烘托出轻松地气氛</span>，有助于表现诗人在公务闲暇时<span class="hl">悠然自得</span>的状态。</span></div>
+
+      <div class="subrule">
+        <span class="t">补充细则（评分操作层面）</span>
+        <ol>
+          <li>两诗<span class="hl">各 3 分</span>，须分别作答；只答一首，最多得 3 分。</li>
+          <li>欧诗要抓住<span class="hl">“托物言志（借鸟写人）”</span>，并落到“<span class="hl">金笼—林间</span>”的对比：笼中是束缚，林间是自由。答“向往自由生活”即给分；只答“喜爱画眉鸟的叫声”<span class="hl">不给分</span>。</li>
+          <li>文诗要抓住<span class="hl">“以声衬静（以有声写无声）”</span>，且答出“一声鸟鸣”→“如在千岩万壑中”的<span class="hl">由实入虚</span>。只答“写出环境幽静”最多 1 分。</li>
+          <li>必须<span class="hl">区分二者</span>：一为“寄托”（鸟即人），一为“烘托”（声衬境）。若两诗都说成“托物言志”，作用分全失。</li>
+          <li>术语（托物言志、象征、反衬、烘托、以声写静）须与<span class="hl">具体诗句对应</span>，空列术语不判分。</li>
+        </ol>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section class="poem" id="p5">
+  <div class="ph">
+    <div class="tagline">２ ０ ２ ２ · 北 京 卷</div>
+    <h2>病柏</h2>
+    <div class="by">唐 · 杜甫</div>
+  </div>
+  <p class="intro">作于上元二年（761）秋，杜甫时居成都草堂。落点：<em>病柏诗的主要意象及意蕴</em>。全篇咏一株由盛而衰的古柏，柏是唐室，凤与鸮是朝中之两类人。</p>
+
+  <h3>原 文 · 随 文 注</h3>
+  <p class="hint">点击带<b>虚线</b>的词语，即在其后就地弹出括号注释；再点一次收起。</p>
+  <div class="origin">
+    <p class="ol">有柏生崇冈，<span class="n"><span class="w">童童</span><span class="gl"><i>枝叶下垂覆盖的样子</i></span></span>状车盖。</p>
+    <p class="ol"><span class="n"><span class="w">偃蹇</span><span class="gl"><i>yǎn jiǎn，高耸、傲然</i></span></span>龙虎姿，<span class="n"><span class="w">主当</span><span class="gl"><i>正该担当</i></span></span>风云会。</p>
+    <p class="ol">神明依正直，故老多再拜。</p>
+    <p class="ol">岂知千年根，<span class="n"><span class="w">中路</span><span class="gl"><i>中途</i></span></span>颜色坏。</p>
+    <p class="ol"><span class="n"><span class="w">出</span><span class="gl"><i>生长</i></span></span>非不得地，<span class="n"><span class="w">蟠据</span><span class="gl"><i>盘根错节地占据</i></span></span>亦高大。</p>
+    <p class="ol">岁寒忽<span class="n"><span class="w">无凭</span><span class="gl"><i>无所凭依</i></span></span>，日夜<span class="n"><span class="w">柯叶改</span><span class="gl"><i>枝叶变色凋零</i></span></span>。</p>
+    <p class="ol"><span class="n"><span class="w">丹凤</span><span class="gl"><i>传说中的瑞鸟，喻正直之士</i></span></span>领九雏，哀鸣翔其外。</p>
+    <p class="ol"><span class="n"><span class="w">鸱鸮</span><span class="gl"><i>chī xiāo，猫头鹰，喻奸佞小人</i></span></span><span class="n"><span class="w">志意满</span><span class="gl"><i>志得意满</i></span></span>，养子穿穴内。</p>
+    <p class="ol">客从何乡来，伫立久<span class="n"><span class="w">吁怪</span><span class="gl"><i>惊叹怪异</i></span></span>。</p>
+    <p class="ol">静求<span class="n"><span class="w">元精理</span><span class="gl"><i>事物根本的道理</i></span></span>，<span class="n"><span class="w">浩荡</span><span class="gl"><i>渺茫无定</i></span></span>难倚赖。</p>
+  </div>
+
+  <h3>白 话 译 文</h3>
+  <div class="trans">
+    <p>高冈上长着一株柏树，枝叶下垂如同车盖。它姿态高耸，有龙虎般的气势，正该当此风云际会。神明依附着正直之物，故老们多向它下拜。哪里知道这千年的老根，半路上颜色就已坏死了。</p>
+    <p>它生长的地方并非不好，盘根错节也十分高大。可到了岁寒之时忽然无所凭依，日夜之间枝叶都变了颜色。丹凤领着九只雏鸟，哀鸣着在树外盘旋；鸱鸮却志得意满，在里面养子打洞。</p>
+    <p>有个客人从何处来，久立不去，惊叹不已。静下来推求事物根本的道理，只觉渺茫浩荡，无可倚赖。</p>
+  </div>
+
+  <h3>题 目</h3>
+
+  <div class="q">
+    <p class="qno"><b>11</b><span>下列对诗句的分析，不正确的一项是（3分）</span></p>
+    <p class="op">A．前六句写柏树枝繁叶茂、高大轩昂之态，表现出诗人的赞美之情。</p>
+    <p class="op">B．“岂知”两句写柏的衰败，“岁寒”两句写凋零，流露出惋惜之情。</p>
+    <p class="op">C．“客从何乡来”两句，诗人由病柏而想到故乡，抒发了思乡之情。</p>
+    <p class="op">D．这首诗在结尾两句抒发胸臆，表达了世事无常、难以意料的感慨。</p>
+  </div>
+
+  <details class="acc">
+    <summary>选择题解析（四个选项逐一辨析）</summary>
+    <div class="dbody">
+      <p><span class="lab">【答案】</span><span class="ok">C</span></p>
+      <p><span class="lab">A　正确。</span>“童童状车盖”写其<span class="hl">枝叶繁茂</span>，“偃蹇龙虎姿”写其<span class="hl">高大轩昂</span>，“主当风云会”更推许其当此际会，皆为赞美。</p>
+      <p><span class="lab">B　正确。</span>“岂知千年根，中路颜色坏”直写<span class="hl">半途而衰</span>；“岁寒忽无凭，日夜柯叶改”写<span class="hl">岁寒凋零</span>。“岂知”“忽”二字，惋惜之意自见。</p>
+      <p><span class="lab">C　错误。</span>“客”是<span class="hl">诗人自指</span>（杜甫此时正客居成都），“伫立久吁怪”是久立树下、<span class="hl">惊叹于古柏之衰</span>。<span class="hl">全诗无一语及乡思</span>，此诗由柏及理，写的是国运与时局，不是故乡。</p>
+      <p><span class="lab">D　正确。</span>“静求元精理，浩荡难倚赖”由物及理，是<span class="hl">议论收束</span>：推求天理，竟渺茫而不可凭，正是世事无常、难以逆料之慨。</p>
+      <p><span class="lab">【方法提示】</span>此题错项属“<span class="hl">情感附会</span>”：诗中并无“乡”“归”“家”一类字眼，选项却凭空添出“思乡”。凡遇此类，先在原诗里<span class="hl">找字面依据</span>，找不到即为附会。</p>
+    </div>
+  </details>
+
+  <div class="qgap"></div>
+
+  <div class="q">
+    <p class="qno"><b>12</b><span>下列对这首诗的理解与赏析，正确的一项是（3分）</span></p>
+    <p class="op">A．诗人善用比兴手法，此诗中的病柏与刘禹锡“病树前头万木春”有相同的寄托。</p>
+    <p class="op">B．文似看山不喜平，此诗运用转笔形成了诗意的转折，其色调也从明朗转为黯淡。</p>
+    <p class="op">C．杜甫借物抒怀，用柏树的“蟠据亦高大”之姿隐喻了当时藩镇的龙盘虎踞之势。</p>
+    <p class="op">D．此诗情感复杂而深沉，既有对现实的不满，也有对未来的希望，可谓沉郁顿挫。</p>
+  </div>
+
+  <details class="acc">
+    <summary>选择题解析（四个选项逐一辨析）</summary>
+    <div class="dbody">
+      <p><span class="lab">【答案】</span><span class="ok">B</span></p>
+      <p><span class="lab">A　错误。</span>刘禹锡“沉舟侧畔千帆过，病树前头万木春”以<span class="hl">病树自喻</span>，言己身虽沉沦而世事仍向前，读到的是<span class="hl">豁达与自宽</span>；杜诗病柏则喻<span class="hl">唐室之衰</span>，寄的是<span class="hl">忧愤</span>。寄托并不相同。</p>
+      <p><span class="lab">B　正确。</span>前六句写柏之盛，气象<span class="hl">明朗</span>；“岂知”一顿，转入衰败，色调<span class="hl">黯淡</span>；更以丹凤哀鸣、鸱鸮得志作结。这正是<span class="hl">转笔</span>，盛衰对照，诗意的折点就在“岂知”二字。</p>
+      <p><span class="lab">C　错误。</span>“出非不得地，蟠据亦高大”承上而言：柏<span class="hl">生长得地、根基高大</span>，本不该衰却终于衰——是强调“<span class="hl">本不当衰而竟衰</span>”，与藩镇之势无涉。若硬指为藩镇，则“亦”字、“非不”二字皆无着落。</p>
+      <p><span class="lab">D　错误。</span>结句“浩荡难倚赖”是对天理、时局的<span class="hl">深沉失望</span>，全诗<span class="hl">并无“对未来的希望”</span>。“沉郁顿挫”评其风格尚可，添出“希望”则属臆加。</p>
+      <p><span class="lab">【方法提示】</span>本题三错项分别错在<span class="hl">典故张冠李戴</span>（刘诗寄托不同）、<span class="hl">句意强解</span>（“亦高大”）、<span class="hl">情感添补</span>（无中生“希望”）。第二项是正解，靠的是<span class="hl">结构感</span>：先看“岂知”处有无转折。</p>
+    </div>
+  </details>
+
+  <div class="qgap"></div>
+
+  <div class="q">
+    <p class="qno"><b>13</b><span>咏物诗注重通过意象表达主题，这首诗中的主要意象有哪些？分别说明这些意象有何意蕴。（6分）</span></p>
+  </div>
+
+  <details class="acc">
+    <summary>标准答案与补充细则（点击展开）</summary>
+    <div class="dbody">
+      <div class="ansline"><b>答案</b><span>①这首诗主要运用了<span class="hl">病柏、丹凤、鸱鸮</span>三种意象。②病柏由盛而衰的变化，象征了<span class="hl">唐朝从强盛到衰落的沧桑巨变</span>；丹凤哀鸣，象征了<span class="hl">正直之人被摈斥在外</span>；鸱鸮意满，象征了<span class="hl">奸佞小人盘踞于朝中</span>。诗人借助这些意象表达了对<span class="hl">国运时局的忧虑</span>。</span></div>
+
+      <div class="subrule">
+        <span class="t">补充细则（评分操作层面）</span>
+        <ol>
+          <li>三个意象<span class="hl">缺一减 2 分</span>：病柏、丹凤、鸱鸮，须逐一列出。</li>
+          <li>每点必须“<span class="hl">意象＋象征义</span>”两层俱全，只列名目不作说明<span class="hl">不给分</span>；只说“柏树老了”“鸟在叫”一类<span class="hl">表面义</span>，亦不给分。</li>
+          <li>病柏要答出<span class="hl">“由盛而衰”的过程感</span>（“千年根”“中路颜色坏”），只说“象征衰败”略欠，可给 1 分。</li>
+          <li>丹凤、鸱鸮须<span class="hl">成对</span>：一“哀鸣翔其外”，一“志意满……穿穴内”，<span class="hl">外与内、哀与满</span>正相对照，答出对照关系可加分。</li>
+          <li>末句“对国运时局的忧虑”是统摄性结论，<span class="hl">写了加分，不写不扣</span>；但若通篇不涉时局，只作咏物解，<span class="hl">主题分全失</span>。</li>
+        </ol>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section class="poem" id="p6">
+  <div class="ph">
+    <div class="tagline">２ ０ ２ ４ · 北 京 卷</div>
+    <h2>马诗二十三首（选四）</h2>
+    <div class="by">唐 · 李贺</div>
+  </div>
+  <p class="intro">落点：<em>借马“抒意”的三种情感</em>——或美，或讥，或悲。马是李贺的自画像：才高、不遇、无所归。</p>
+
+  <h3>原 文 · 随 文 注</h3>
+  <p class="hint">点击带<b>虚线</b>的词语，即在其后就地弹出括号注释；再点一次收起。</p>
+  <div class="origin">
+    <div class="ptitle">其 一</div>
+    <p class="ol">龙脊贴<span class="n"><span class="w">连钱</span><span class="gl"><i>马身上连钱状的花纹</i></span></span>，银蹄白踏烟。</p>
+    <p class="ol">无人织锦<span class="n"><span class="w">韂</span><span class="gl"><i>chàn，披在马腹两侧挡泥的马具</i></span></span>，<span class="n"><span class="w">谁为</span><span class="gl"><i>谁替它</i></span></span>铸金鞭。</p>
+    <div class="ptitle">其 五</div>
+    <p class="ol">大漠沙如雪，燕山月似钩。</p>
+    <p class="ol"><span class="n"><span class="w">何当</span><span class="gl"><i>何时才能</i></span></span><span class="n"><span class="w">金络脑</span><span class="gl"><i>黄金制的马笼头，喻受重用</i></span></span>，快走踏清秋。</p>
+    <div class="ptitle">其 十</div>
+    <p class="ol">催<span class="n"><span class="w">榜</span><span class="gl"><i>bàng，船桨，此指划船</i></span></span>渡乌江，<span class="n"><span class="w">神骓</span><span class="gl"><i>zhuī，指项羽的乌骓马</i></span></span>泣向风。</p>
+    <p class="ol">君王今<span class="n"><span class="w">解剑</span><span class="gl"><i>解下佩剑，指自刎</i></span></span>，何处逐英雄。</p>
+    <div class="ptitle">其 十 三</div>
+    <p class="ol"><span class="n"><span class="w">宝玦</span><span class="gl"><i>jué，佩玉</i></span></span>谁家子，长闻侠骨香。</p>
+    <p class="ol"><span class="n"><span class="w">堆金</span><span class="gl"><i>用重金。典出《战国策》郭隗说燕昭王求千里马事</i></span></span>买骏骨，将送<span class="n"><span class="w">楚襄王</span><span class="gl"><i>王琦注：未闻有好马之癖，喻不识才之主</i></span></span>。</p>
+  </div>
+
+  <h3>白 话 译 文</h3>
+  <div class="trans">
+    <p><b>其一</b>　骏马的脊背上有连钱似的花纹，银白的蹄子踏起一片白烟。可是没有人替它织锦制的鞍鞯，又有谁替它铸一条金鞭。</p>
+    <p><b>其五</b>　大漠的沙白得像雪，燕山的月弯得像钩。什么时候才能戴上金络头，在清秋的原野上飞快奔驰。</p>
+    <p><b>其十</b>　在乌江边催促着划船渡江，乌骓马迎着风悲泣。君王如今已解下佩剑自刎，我还能到哪里去追随英雄。</p>
+    <p><b>其十三</b>　那位佩着宝玦的是谁家的子弟，早就听说他有侠骨之名。他用重金买下骏马的骨头，却要把它送给楚襄王。</p>
+  </div>
+
+  <h3>题 目</h3>
+
+  <div class="q">
+    <p class="qno"><b>11</b><span>下列对四首诗的依次解读，不正确的一项是（　　）</span></p>
+    <p class="op">A．其一言骏马脊上有钱形花纹，奔跑起来如踏烟云。</p>
+    <p class="op">B．其五描写壮丽的塞外风景，想象骏马驰骋的画面。</p>
+    <p class="op">C．其十写项羽自刎之后，乌骓马临风哭泣，怀念故主。</p>
+    <p class="op">D．其十三写侠客千金买马，拜谒明主，实现人生价值。</p>
+  </div>
+
+  <details class="acc">
+    <summary>选择题解析（四个选项逐一辨析）</summary>
+    <div class="dbody">
+      <p><span class="lab">【答案】</span><span class="ok">D</span></p>
+      <p><span class="lab">A　正确。</span>“龙脊贴<span class="hl">连钱</span>”写脊上钱形花纹，“银蹄白踏烟”写奔驰之疾、尘起如烟，解得贴切。</p>
+      <p><span class="lab">B　正确。</span>“大漠沙如雪，燕山月似钩”是<span class="hl">塞外壮景</span>，后二句“何当金络脑，快走踏清秋”由景入想，是<span class="hl">想象</span>其驰骋，非实写。</p>
+      <p><span class="lab">C　正确。</span>“催榜渡乌江，神骓泣向风。君王今解剑”，正写<span class="hl">项羽乌江自刎之后</span>，乌骓临风悲鸣、无所归依。“何处逐英雄”即<span class="hl">怀念故主</span>。</p>
+      <p><span class="lab">D　错误。</span>其十三的关键在末句“<span class="hl">将送楚襄王</span>”，而楚襄王“<span class="hl">未闻有好马之癖</span>”（注④）——所赠非人，骏骨虚掷。这是<span class="hl">讥刺世无识才者</span>，并非“拜谒明主、实现人生价值”，意思正好相反。</p>
+      <p><span class="lab">【方法提示】</span>此题错项属“<span class="hl">正反颠倒</span>”：诗中是“所托非人”的失意，选项读成“得遇明主”的得意。凡涉典故的诗句，<span class="hl">先弄清典故中人是“识才”还是“不识才”</span>，便不会读反。</p>
+    </div>
+  </details>
+
+  <div class="qgap"></div>
+
+  <div class="q">
+    <p class="qno"><b>12</b><span>下列对四首诗的整体分析，正确的一项是（　　）</span></p>
+    <p class="op">A．四首诗借“金鞭”“金络脑”“宝玦”等多种马具，衬托马的形象。</p>
+    <p class="op">B．四首诗多处使用“谁”“何”等，加强了语气，增强了情感表达。</p>
+    <p class="op">C．四首诗都是五言绝句，句句对仗，典丽精工，将咏物、咏史熔于一炉。</p>
+    <p class="op">D．四首诗灵活运用了比喻、拟人、排比等修辞手法，体现“诗鬼”之才。</p>
+  </div>
+
+  <details class="acc">
+    <summary>选择题解析（四个选项逐一辨析）</summary>
+    <div class="dbody">
+      <p><span class="lab">【答案】</span><span class="ok">B</span></p>
+      <p><span class="lab">A　错误。</span>“<span class="hl">宝玦</span>”是<span class="hl">佩玉</span>，非马具；“金鞭”是“谁为铸”的<span class="hl">未成之物</span>，“金络脑”是“何当”的<span class="hl">未得之物</span>——三者多为<span class="hl">虚想</span>，并非实有马具在衬托马。</p>
+      <p><span class="lab">B　正确。</span>“<span class="hl">谁</span>为铸金鞭”“<span class="hl">何处</span>逐英雄”“<span class="hl">何当</span>金络脑”“<span class="hl">谁</span>家子”，疑问词层见叠出，一句一诘，<span class="hl">语气促迫</span>，不遇之愤因此更显激切。</p>
+      <p><span class="lab">C　错误。</span>四首确为五言四句，但<span class="hl">并非“句句对仗”</span>：如“催榜渡乌江，神骓泣向风”即不对；且李贺之风<span class="hl">奇崛冷艳</span>，“典丽精工”是李商隐一路的评语，移此不合。</p>
+      <p><span class="lab">D　错误。</span>比喻、拟人确有（“神骓泣向风”是拟人，“沙如雪”“月似钩”是比喻），但四首中<span class="hl">并无排比</span>；此项属<span class="hl">修辞多算</span>。</p>
+      <p><span class="lab">【方法提示】</span>“整体分析”题，错项多在<span class="hl">术语与体裁</span>上：对仗、排比、通感一类，只要举不出一例，即为错。本题 C 的“句句对仗”、D 的“排比”都是这样破的。</p>
+    </div>
+  </details>
+
+  <div class="qgap"></div>
+
+  <div class="q">
+    <p class="qno"><b>13</b><span>清人王琦评论说：“《马诗二十三首》，俱是借题抒意，或美，或讥，或悲……”请结合以上诗中表达这三种情感的诗句，分别说明作者如何“借题抒意”。</span></p>
+  </div>
+
+  <details class="acc">
+    <summary>标准答案与补充细则（点击展开）</summary>
+    <div class="dbody">
+      <div class="ansline"><b>答案</b><span>①“<span class="hl">美</span>”，《其一》前两句表面上赞美了马的外形及奔驰时的雄姿，实则表达了作者对自己<span class="hl">满腹才华、抱负远大</span>的感慨。②“<span class="hl">讥</span>”，《其十三》中，写侠客重金购马，却赠给不好马的楚襄王，借此表达了对自己<span class="hl">空有才华却无人赏识</span>的讽刺。③“<span class="hl">悲</span>”，《其一》中的“<span class="hl">无人</span>”与“<span class="hl">谁为</span>”，《其十》中乌骓马失主后的<span class="hl">临风哭泣</span>，都露出诗人对骏马的怜惜，抒发了<span class="hl">怀才不遇</span>的“悲叹”。</span></div>
+
+      <div class="subrule">
+        <span class="t">补充细则（评分操作层面）</span>
+        <ol>
+          <li>三点<span class="hl">各 2 分</span>，每点须“<span class="hl">诗句＋手法＋情感</span>”三要素齐备，缺一酌减。</li>
+          <li>“美”须点出<span class="hl">言在此而意在彼</span>：表面赞马之骏，实则自许才高。“无人织锦韂，谁为铸金鞭”是<span class="hl">转笔</span>——前二句愈美，后二句愈冷。</li>
+          <li>“讥”须落到<span class="hl">“送楚襄王”的错赠</span>——所赠非好马之主，讽刺世无识才者。只说“讽刺楚襄王”<span class="hl">不够</span>，须及“己才无人识”。</li>
+          <li>“悲”须<span class="hl">由马及人</span>：乌骓失主之悲，正是诗人无所依托之悲。只答“同情骏马”，<span class="hl">最多 1 分</span>。</li>
+          <li>三者皆须归到“<span class="hl">借题抒意</span>”四字：马是题，己是意。若通篇只析马之形貌而不及诗人，<span class="hl">只得一半分</span>。</li>
+          <li>《其五》未在三答案之内，若考生以“何当金络脑”证“美”或“悲”，<span class="hl">只要扣住“期待被重用”</span>，同样认可。</li>
+        </ol>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section class="poem" id="p7">
+  <div class="ph">
+    <div class="tagline">２ ０ ２ ６ · 北 京 卷</div>
+    <h2>水龙吟 · 雁</h2>
+    <div class="by">宋 · 苏轼</div>
+  </div>
+  <p class="intro">作于元丰七年，苏轼离开贬地黄州赴常州，途经金陵。落点：<em>鸿雁形象与情感</em>。上片写雁之惊疑不定，下片写雁之传书，末以捣衣佳人收束——雁与人，层层相映。</p>
+
+  <h3>原 文 · 随 文 注</h3>
+  <p class="hint">点击带<b>虚线</b>的词语，即在其后就地弹出括号注释；再点一次收起。</p>
+  <div class="origin">
+    <div class="ptitle">上 片</div>
+    <p class="ol">露寒烟冷<span class="n"><span class="w">蒹葭</span><span class="gl"><i>jiān jiā，芦苇</i></span></span>老，天外征鸿<span class="n"><span class="w">寥唳</span><span class="gl"><i>liáo lì，雁声凄清响亮</i></span></span>。</p>
+    <p class="ol">银河秋晚，<span class="n"><span class="w">长门</span><span class="gl"><i>陈皇后失意所居之宫，喻孤寂失意</i></span></span>灯悄，一声初至。</p>
+    <p class="ol">应念潇湘，岸遥人静，水多<span class="n"><span class="w">菰米</span><span class="gl"><i>gū mǐ，茭白所结之实，雁所食</i></span></span>。</p>
+    <p class="ol"><span class="n"><span class="w">乍</span><span class="gl"><i>刚、才</i></span></span>望极平田，徘徊欲下，<span class="n"><span class="w">依前</span><span class="gl"><i>依旧、仍然</i></span></span>被、风惊起。</p>
+    <div class="ptitle">下 片</div>
+    <p class="ol"><span class="n"><span class="w">须信</span><span class="gl"><i>该相信、要知道</i></span></span><span class="n"><span class="w">衡阳</span><span class="gl"><i>衡山回雁峰，相传雁南飞至此而止</i></span></span>万里。</p>
+    <p class="ol">有谁家、<span class="n"><span class="w">锦书</span><span class="gl"><i>书信。用苏蕙织锦回文、雁足传书之典</i></span></span>遥寄。</p>
+    <p class="ol">万重云外，<span class="n"><span class="w">斜行横阵</span><span class="gl"><i>雁飞排成斜行或横阵</i></span></span>，<span class="n"><span class="w">才疏又缀</span><span class="gl"><i>刚散开又接续连缀</i></span></span>。</p>
+    <p class="ol"><span class="n"><span class="w">仙掌</span><span class="gl"><i>汉武帝建章宫金铜仙人承露盘</i></span></span>月明，<span class="n"><span class="w">石头城</span><span class="gl"><i>金陵，今南京</i></span></span>下，影摇寒水。</p>
+    <p class="ol">念<span class="n"><span class="w">征衣</span><span class="gl"><i>为远行人制备的寒衣</i></span></span>未捣，佳人<span class="n"><span class="w">拂杵</span><span class="gl"><i>轻抚捣衣之杵</i></span></span>，有盈盈泪。</p>
+  </div>
+
+  <h3>白 话 译 文</h3>
+  <div class="trans">
+    <p><b>上片</b>　露水寒凉，烟雾清冷，芦苇都已枯老，天边传来征雁凄清的长鸣。银河横斜，秋夜已深，长门宫里灯火悄然，就在此时，一声雁叫刚刚传到耳边。想来它正思念着潇湘之地——那里岸远人静，水中有的是菰米。忽然望见平旷的田野，徘徊着想要落下，却依旧被一阵风惊起。</p>
+    <p><b>下片</b>　要知道衡阳远在万里之外。可有谁家，能凭它把书信遥寄？在万重云外，它排成斜行、横阵，刚散开又连接起来。仙掌在明月之下，石头城边，雁影摇动在寒水之中。想到征人的寒衣还未捣好，佳人抚着捣衣杵，眼中含着盈盈泪水。</p>
+  </div>
+
+  <h3>题 目</h3>
+
+  <div class="q">
+    <p class="qno"><b>11</b><span>下列对这首词中语句的解读，不正确的一项是（　　）</span></p>
+    <p class="op">A．“露寒烟冷蒹葭老”，点明秋季景物特点：露水寒凉，雾霭清冷，蒹葭枯萎。</p>
+    <p class="op">B．“应念潇湘，岸遥人静，水多菰米”，写鸿雁向往潇湘大地，那里安宁富足。</p>
+    <p class="op">C．“斜行横阵，才疏又缀”，描写鸿雁列队，纵横变化，时而高远，时而停顿。</p>
+    <p class="op">D．“佳人拂杵，有盈盈泪”，写闺中女子轻拂捣衣之杵，心有所思，潸然泪下。</p>
+  </div>
+
+  <details class="acc">
+    <summary>选择题解析（四个选项逐一辨析）</summary>
+    <div class="dbody">
+      <p><span class="lab">【答案】</span><span class="ok">C</span></p>
+      <p><span class="lab">A　正确。</span>“露寒”“烟冷”“蒹葭老”三事并列，正是<span class="hl">深秋</span>物候：露冷、雾寒、芦苇枯。解得平实。</p>
+      <p><span class="lab">B　正确。</span>“<span class="hl">应念</span>”是揣度之词，代雁设想：它该是念着潇湘那“岸遥人静、水多菰米”的去处。<span class="hl">人静</span>是安宁，<span class="hl">多菰米</span>是食足，正合“安宁富足”。</p>
+      <p><span class="lab">C　错误。</span>“斜行横阵”是雁飞的<span class="hl">两种队形</span>——斜着成行、横着成阵；“才疏又缀”是<span class="hl">刚散开又连缀</span>。两句写的全是<span class="hl">平面上队形的聚散变化</span>，并无“<span class="hl">时而高远、时而停顿</span>”之意：“高远”于字无据，“停顿”更是把“疏”“缀”解错——疏是散，缀是连，与停不停无关。</p>
+      <p><span class="lab">D　正确。</span>“征衣未捣”点出捣衣之事，“佳人拂杵”是<span class="hl">轻抚衣杵、欲捣而未捣</span>，“盈盈泪”是泪满眼眶。写闺中人念远，解得切当。</p>
+      <p><span class="lab">【方法提示】</span>此题错项属“<span class="hl">字词误解</span>”：把“疏”（散开）读成“稀疏／停顿”，把“缀”（连缀）读成“停歇”。凡遇这类对举的动词（疏—缀、聚—散），须<span class="hl">成对理解</span>，单看一字最易出错。</p>
+    </div>
+  </details>
+
+  <div class="qgap"></div>
+
+  <div class="q">
+    <p class="qno"><b>12</b><span>下列对这首词的分析与鉴赏，正确的一项是（　　）</span></p>
+    <p class="op">A．善写声音，如上阕写雁声由远及近，唤起宫中人的叹息之声和乡关之思。</p>
+    <p class="op">B．善摹情状，如写雁“徘徊”“惊起”，写雁影随水波而“摇”，富有动态美。</p>
+    <p class="op">C．多用典故，如长门故事、衡阳雁回、仙掌旧迹，增强了历史厚重感和严肃性。</p>
+    <p class="op">D．综合运用拟人、比喻、排比等修辞手法，巧妙转换时空，塑造多重优美意境。</p>
+  </div>
+
+  <details class="acc">
+    <summary>选择题解析（四个选项逐一辨析）</summary>
+    <div class="dbody">
+      <p><span class="lab">【答案】</span><span class="ok">B</span></p>
+      <p><span class="lab">A　错误。</span>“天外征鸿寥唳”“一声初至”确是<span class="hl">由远及近</span>写声，但“唤起宫中人的<span class="hl">叹息之声</span>和<span class="hl">乡关之思</span>”是<span class="hl">无中生有</span>：词中只有“长门灯悄”四字，是借陈皇后之典<span class="hl">造孤寂之境</span>，既未写人叹息，也未写思乡；词末所写是佳人念征人，非乡关之思。</p>
+      <p><span class="lab">B　正确。</span>“徘徊欲下”“依前被、风惊起”写雁之<span class="hl">迟疑与惊惧</span>；“影摇寒水”写雁影在水光月色中<span class="hl">摇曳</span>。三处皆以动写静，<span class="hl">动态宛然</span>，正合“善摹情状”。</p>
+      <p><span class="lab">C　错误。</span>用典多确是事实（长门、衡阳雁、锦书、仙掌），但“增强了<span class="hl">历史厚重感和严肃性</span>”一评不确：此词用典是为<span class="hl">烘托羁旅孤寂、托物寄怀</span>，笔致清空骚雅，并不以“厚重”“严肃”见长；且“仙掌”与“石头城”是<span class="hl">金陵眼前之景</span>，非泛泛的“旧迹”。</p>
+      <p><span class="lab">D　错误。</span>拟人有之（“应念”“徘徊”“欲下”），比喻则勉强，<span class="hl">排比全无</span>——全词并无三句以上同构并出之处。此项属<span class="hl">修辞多算</span>，与“诗鬼”那题同一种错法。</p>
+      <p><span class="lab">【方法提示】</span>鉴赏题错项的两大惯技：<span class="hl">情感凭空添补</span>（A 的“叹息”“乡关之思”）与<span class="hl">术语多算</span>（D 的“排比”）。读词时先划出<span class="hl">写声、写形、写情</span>三层，再回选项对号，即不易被绕。</p>
+    </div>
+  </details>
+
+  <div class="qgap"></div>
+
+  <div class="q">
+    <p class="qno"><b>13</b><span>范仲淹《渔家傲》词云：“塞下秋来风景异，衡阳雁去无留意。”李清照《声声慢》词云：“雁过也，正伤心，却是旧时相识。”请分别概括苏、范、李三首词中的鸿雁形象，并分析体现了作者怎样的情感。</span></p>
+  </div>
+
+  <details class="acc">
+    <summary>标准答案与补充细则（点击展开）</summary>
+    <div class="dbody">
+      <div class="ansline"><b>答案</b><span>①苏词中的鸿雁，是<span class="hl">漂泊万里、羁旅无依</span>的形象，体现作者的<span class="hl">贬谪之苦、身世之慨</span>。②范词中的鸿雁，是<span class="hl">离边塞而去、身影决绝</span>的形象，体现作者的<span class="hl">守边之苦与思乡之情</span>。③李词中的鸿雁，是<span class="hl">见证往昔、传书传情</span>的形象，体现作者的<span class="hl">孤独之感和对亡夫、故乡的思念</span>。</span></div>
+
+      <div class="subrule">
+        <span class="t">补充细则（评分操作层面）</span>
+        <ol>
+          <li>三词<span class="hl">各 2 分</span>，每点须“<span class="hl">形象＋情感</span>”两层俱全；只答情感不析形象，减半。</li>
+          <li>苏词的形象落点在“<span class="hl">万里</span>”“<span class="hl">衡阳</span>”“<span class="hl">影摇寒水</span>”——孤雁远飞、欲下还惊。<span class="hl">只答“思乡”不给满分</span>，须及贬谪身世之感（元丰七年离黄州）。</li>
+          <li>范词的关键在“<span class="hl">无留意</span>”三字：雁毫不留恋地南去，正反衬塞下荒寒、人不得归。答“雁向衡阳飞去”只是译句，须点出<span class="hl">决绝</span>与<span class="hl">反衬</span>。</li>
+          <li>李词须答出“<span class="hl">旧时相识</span>”——雁是旧日相识，见证往昔、可托书信；情感须落到<span class="hl">孤独</span>与<span class="hl">悼亡、思乡</span>，只答“伤心”太空。</li>
+          <li>三首词中的雁形象<span class="hl">不可混同</span>：苏词是自况之雁（羁旅），范词是反衬之雁（决绝），李词是旧识之雁（传情）。若三处都答“传书之雁”，形象分全失。</li>
+        </ol>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section class="poem" id="p8">
+  <div class="ph">
+    <div class="tagline">２ ０ ２ ０ · 新 高 考 Ⅰ 卷</div>
+    <h2>赠别郑炼赴襄阳</h2>
+    <div class="by">唐 · 杜甫</div>
+  </div>
+  <p class="intro">落点：<em>两山意象对表达离情的作用</em>｜兼涉抒情方式。一在蜀（峨眉），一在楚（岘首），不写“我舍不得你”，只把两座山推开八百里，离情自见。</p>
+
+  <h3>原 文 · 随 文 注</h3>
+  <p class="hint">点击带<b>虚线</b>的词语，即在其后就地弹出括号注释；再点一次收起。</p>
+  <div class="origin">
+    <p class="ol"><span class="n"><span class="w">戎马交驰</span><span class="gl"><i>战乱频仍，兵马来往</i></span></span>际，<span class="n"><span class="w">柴门</span><span class="gl"><i>贫家简陋之门</i></span></span>老病身。</p>
+    <p class="ol"><span class="n"><span class="w">把</span><span class="gl"><i>握、执，此指捧读</i></span></span>君诗<span class="n"><span class="w">过日</span><span class="gl"><i>度日</i></span></span>，念此别<span class="n"><span class="w">惊神</span><span class="gl"><i>心神震动</i></span></span>。</p>
+    <p class="ol">地阔<span class="n"><span class="w">峨眉</span><span class="gl"><i>蜀地山名，代指蜀，诗人所在</i></span></span>晚，天高<span class="n"><span class="w">岘首</span><span class="gl"><i>襄阳山名，友人去处</i></span></span>春。</p>
+    <p class="ol">为于<span class="n"><span class="w">耆旧</span><span class="gl"><i>年高望重的人</i></span></span>内，试觅<span class="n"><span class="w">姓庞人</span><span class="gl"><i>庞德公，汉末襄阳高士，隐居鹿门山</i></span></span>。</p>
+  </div>
+
+  <h3>白 话 译 文</h3>
+  <div class="trans">
+    <p>兵马来往、战乱不休之际，我守着柴门，一副老病之身。每日捧读你的诗篇度日，想到此番离别，不禁心神震动。</p>
+    <p>蜀地天阔，峨眉已入暮色；楚天高远，岘首正逢春色——一处是我滞留之地，一处是你将去之乡。请你在襄阳年高望重的人中间，试着寻访那位姓庞的高士。</p>
+  </div>
+
+  <h3>题 目</h3>
+
+  <div class="q">
+    <p class="qno"><b>15</b><span>下列对这首诗的理解和赏析，不正确的一项是（　　）</span></p>
+    <p class="op">A．诗的首联简单交代了兵荒马乱的时代背景和诗人年老多病的艰难境况。</p>
+    <p class="op">B．虽然日后仍有朋友的诗篇陪伴，但面对离别，诗人还是感到心惊神伤。</p>
+    <p class="op">C．诗人请郑炼在襄阳寻访庞德公那样的高士，表达了对先贤的仰慕之意。</p>
+    <p class="op">D．全诗情感表达含蓄蕴藉，格律谨严，比较典型地体现了杜甫诗的风格。</p>
+  </div>
+
+  <details class="acc">
+    <summary>选择题解析（四个选项逐一辨析）</summary>
+    <div class="dbody">
+      <p><span class="lab">【答案】</span><span class="ok">B</span></p>
+      <p><span class="lab">A　正确。</span>“戎马交驰”四字即<span class="hl">时代背景</span>（安史之乱后兵戈未息），“柴门老病身”五字即<span class="hl">自身境况</span>（贫、老、病）。十字之内，时与身俱到。</p>
+      <p><span class="lab">B　错误。</span>“把君诗过日”是<span class="hl">眼下</span>捧读你的诗来打发日子，写的是<span class="hl">别前</span>光景；选项解作“<span class="hl">日后仍有</span>朋友的诗篇陪伴”，把<span class="hl">现在</span>推到了<span class="hl">别后</span>。又“虽然……但……”的<span class="hl">让步转折</span>，诗中并无：诗人是因“念此别”而“惊神”，前后为<span class="hl">因果</span>，非转折。</p>
+      <p><span class="lab">C　正确。</span>庞德公是襄阳高士，郑炼既赴襄阳，故嘱其“试觅”。一“<span class="hl">试</span>”字见<span class="hl">仰慕先贤</span>之意，也暗含对友人能继高风的期许。</p>
+      <p><span class="lab">D　正确。</span>全诗不直说“不舍”，而以<span class="hl">两山相距</span>写之，正是<span class="hl">含蓄蕴藉</span>；五律平仄粘对合律，中二联对仗工稳，确是杜诗本色。</p>
+      <p><span class="lab">【方法提示】</span>此题错项属“<span class="hl">时态错置＋关系错置</span>”：把“过日”（现在）读成“日后”，把因果读成转折。遇“虽然……但……”这类关联词，先回原句看<span class="hl">两句之间究竟是何种关系</span>。</p>
+    </div>
+  </details>
+
+  <div class="qgap"></div>
+
+  <div class="q">
+    <p class="qno"><b>16</b><span>诗的颈联写到峨眉、岘首两座山，对表达离情有何作用？请简要分析。</span></p>
+  </div>
+
+  <details class="acc">
+    <summary>标准答案与补充细则（点击展开）</summary>
+    <div class="dbody">
+      <div class="ansline"><b>答案</b><span>①峨眉山位于蜀地，岘首山位于襄阳，二者<span class="hl">相距遥远</span>；②以<span class="hl">两山相距之远</span>代指自己与朋友远离，<span class="hl">不舍之情见于言外</span>。</span></div>
+
+      <div class="subrule">
+        <span class="t">补充细则（评分操作层面）</span>
+        <ol>
+          <li>两层各 2 分：一为“<span class="hl">两山分属两地、相距遥远</span>”，二为“<span class="hl">以远写离</span>”。只管答“用了峨眉、岘首两座山”而不说作用，<span class="hl">不给分</span>。</li>
+          <li>须点明“<span class="hl">一在己，一在人</span>”：峨眉是诗人滞留的蜀地，岘首是友人将去的襄阳。只说“两座山很远”，未及人，最多 1 分。</li>
+          <li>“地阔”“天高”是<span class="hl">空间拉开</span>，也是<span class="hl">心理距离</span>；能答出“<span class="hl">以景写情／借景抒情／不言情而情自见</span>”，可作加分表述。</li>
+          <li>若答“<span class="hl">双峰并峙，暗示二人自此分隔两地</span>”“以两地之景对举，见后会无期”，意思相通，同样给分。</li>
+          <li>误答“表达归隐之志”“赞美山河壮阔”，<span class="hl">不给分</span>——此联只在写离。</li>
+        </ol>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section class="poem" id="p9">
+  <div class="ph">
+    <div class="tagline">２ ０ ２ ０ · 北 京 卷</div>
+    <h2>寄东鲁二稚子</h2>
+    <div class="by">唐 · 李白</div>
+  </div>
+  <p class="intro">作于金陵，寄给东鲁家中的一双儿女。落点：<em>桃树的意义与作用</em>。全诗由吴地春事起，到“裂素写远意”止，中间那株桃树，是家、是年月、是线索，也是画面。</p>
+
+  <h3>原 文 · 随 文 注</h3>
+  <p class="hint">点击带<b>虚线</b>的词语，即在其后就地弹出括号注释；再点一次收起。</p>
+  <div class="origin">
+    <p class="ol">吴地桑叶绿，吴蚕已<span class="n"><span class="w">三眠</span><span class="gl"><i>蚕三眠三起，眠后即老、将结茧</i></span></span>。</p>
+    <p class="ol">我家寄东鲁，谁种<span class="n"><span class="w">龟阴</span><span class="gl"><i>地名，在鲁地</i></span></span>田。</p>
+    <p class="ol"><span class="n"><span class="w">春事</span><span class="gl"><i>农事，春耕之事</i></span></span>已不及，江行复<span class="n"><span class="w">茫然</span><span class="gl"><i>心中无着落</i></span></span>。</p>
+    <p class="ol">南风吹归心，飞堕酒楼前。</p>
+    <p class="ol">楼东一株桃，枝叶拂青烟。</p>
+    <p class="ol">此树我所种，别来向三年。</p>
+    <p class="ol">桃今与楼齐，我行尚未<span class="n"><span class="w">旋</span><span class="gl"><i>返回</i></span></span>。</p>
+    <p class="ol">娇女<span class="n"><span class="w">字</span><span class="gl"><i>表字，此谓名叫</i></span></span>平阳，折花倚桃边。</p>
+    <p class="ol">折花不见我，泪下如流泉。</p>
+    <p class="ol">小儿名伯禽，与姊亦<span class="n"><span class="w">齐肩</span><span class="gl"><i>与姐姐一般高</i></span></span>。</p>
+    <p class="ol">双行桃树下，抚背复谁怜。</p>
+    <p class="ol">念此<span class="n"><span class="w">失次第</span><span class="gl"><i>心绪紊乱，失其常态</i></span></span>，肝肠日忧煎。</p>
+    <p class="ol"><span class="n"><span class="w">裂素</span><span class="gl"><i>裁开白绢以作书</i></span></span>写远意，因之<span class="n"><span class="w">汶阳川</span><span class="gl"><i>水名，在鲁地，代指东鲁</i></span></span>。</p>
+  </div>
+
+  <h3>白 话 译 文</h3>
+  <div class="trans">
+    <p>吴地的桑叶已经绿了，吴地的蚕已三眠将老。我的家寄在东鲁，龟阴的田亩有谁去耕种？春耕已赶不上了，沿江而行又心中茫然。南风把我的归心吹起，一飞就落在酒楼之前。</p>
+    <p>楼东有一株桃树，枝叶拂着青烟。这树是我亲手所种，离别以来将近三年。桃树如今已与楼齐高，我却还没有回还。娇女名叫平阳，折了花倚在桃树边；折花却不见我，泪落如泉。小儿名叫伯禽，个头已与姐姐齐肩。两个孩子手拉手在桃树下走，又有谁来抚背怜爱他们？</p>
+    <p>想到这些，心绪全乱，肝肠日日忧煎。于是裁开白绢写下远意，托它带到汶阳川。</p>
+  </div>
+
+  <h3>题 目</h3>
+
+  <div class="q">
+    <p class="qno"><b>13</b><span>下列对这首诗的理解与赏析，不正确的一项是（3分）</span></p>
+    <p class="op">A．李白由江南农事春景联想到东鲁田地无人耕种，心生茫然之感。</p>
+    <p class="op">B．李白思念一双儿女，追忆昔日春游漫步的场景，不禁泪下如泉。</p>
+    <p class="op">C．这首诗叙事朴实，语言明白如话，亲切自然，堪称“天然去雕饰”。</p>
+    <p class="op">D．这首诗展现李白柔情的一面，其风格与《梦游天姥吟留别》不同。</p>
+  </div>
+
+  <details class="acc">
+    <summary>选择题解析（四个选项逐一辨析）</summary>
+    <div class="dbody">
+      <p><span class="lab">【答案】</span><span class="ok">B</span></p>
+      <p><span class="lab">A　正确。</span>“吴地桑叶绿，吴蚕已三眠”是<span class="hl">江南春景与农事</span>，由此想到“我家寄东鲁，谁种龟阴田”，春耕赶不上，故“江行复<span class="hl">茫然</span>”。因果明白。</p>
+      <p><span class="lab">B　错误。</span>“泪下如流泉”的<span class="hl">主语是娇女平阳</span>——她“折花不见我”因而落泪，是诗人<span class="hl">想象中</span>女儿此刻的情状，不是诗人自己哭，更不是“追忆昔日春游漫步”。全诗所写是<span class="hl">遥想</span>，非回忆。</p>
+      <p><span class="lab">C　正确。</span>通篇<span class="hl">叙事如话</span>：桑绿蚕眠、谁种田、桃与楼齐、儿女齐肩，皆家常语，不用僻典，正合“<span class="hl">天然去雕饰</span>”。</p>
+      <p><span class="lab">D　正确。</span>此诗<span class="hl">柔肠百转</span>，念子之情绵密；《梦游天姥吟留别》则<span class="hl">雄奇奔放</span>、想象奇诡。两副笔墨，风格自别。</p>
+      <p><span class="lab">【方法提示】</span>此题错项属“<span class="hl">主语偷换</span>”的又一种：把女儿的泪安到诗人头上；又添出“追忆”一层，把<span class="hl">想象</span>读成<span class="hl">回忆</span>。凡见“泪下”“肠断”一类，先问<span class="hl">是谁</span>。</p>
+    </div>
+  </details>
+
+  <div class="qgap"></div>
+
+  <div class="q">
+    <p class="qno"><b>14</b><span>下列对诗句的分析，正确的一项是（3分）</span></p>
+    <p class="op">A．诗人先说“吴蚕已三眠”，后又说“别来向三年”，抒发了青春不再的痛苦之情。</p>
+    <p class="op">B．诗人先感慨“谁种龟阴田”，最后又说“因之汶阳川”，表达了归隐田园的志向。</p>
+    <p class="op">C．“南风吹归心，飞堕酒楼前”，这两句由金陵酒楼引发东鲁家园之思，过渡巧妙。</p>
+    <p class="op">D．“念此失次第，肝肠日忧煎”，意思是想到孩子们缺失父爱，诗人心中纷乱焦虑。</p>
+  </div>
+
+  <details class="acc">
+    <summary>选择题解析（四个选项逐一辨析）</summary>
+    <div class="dbody">
+      <p><span class="lab">【答案】</span><span class="ok">D</span></p>
+      <p><span class="lab">A　错误。</span>“三眠”“三年”是<span class="hl">两条时间线索</span>：蚕已将老，是春深；别来三年，是日久。二者相叠，写的是<span class="hl">久客未归、思念儿女</span>，与“青春不再”无关——诗中无一语及容颜身世。</p>
+      <p><span class="lab">B　错误。</span>“谁种龟阴田”是<span class="hl">牵挂家计</span>（田无人种，春事已晚）；“因之汶阳川”是<span class="hl">托书寄意</span>（把信带到东鲁）。一忧一家，一寄一书，与“归隐田园”无涉。</p>
+      <p><span class="lab">C　错误。</span>“南风吹归心，飞堕酒楼前”——是<span class="hl">归心（思念）被南风吹堕到东鲁家中的酒楼前</span>，即由金陵<span class="hl">想到</span>东鲁；“酒楼”是<span class="hl">东鲁家中的酒楼</span>，不是金陵的酒楼。选项把方向与处所都弄反了。</p>
+      <p><span class="lab">D　正确。</span>“此”指上文“双行桃树下，抚背复谁怜”——<span class="hl">儿女失了父亲的抚爱</span>；“失次第”是心绪紊乱，“忧煎”是忧思如煎。解得准确。</p>
+      <p><span class="lab">【方法提示】</span>本题三个错项各错一处：<span class="hl">情感附会</span>（青春不再）、<span class="hl">主旨错置</span>（归隐）、<span class="hl">方向读反</span>（金陵/东鲁）。第三项尤须留意：凡“飞堕”“吹到”一类，要看<span class="hl">风把人吹向何处</span>——此处吹向的是家。</p>
+    </div>
+  </details>
+
+  <div class="qgap"></div>
+
+  <div class="q">
+    <p class="qno"><b>15</b><span>这首诗多处写到桃树。请分析桃树在诗中的意义与作用。（6分）</span></p>
+  </div>
+
+  <details class="acc">
+    <summary>标准答案与补充细则（点击展开）</summary>
+    <div class="dbody">
+      <div class="ansline"><b>答案</b><span>①桃树为诗人<span class="hl">亲手所种</span>，是<span class="hl">家的象征</span>。②桃树<span class="hl">不断长高</span>，是<span class="hl">时光流逝</span>的象征。③桃树是<span class="hl">抒情的线索</span>，诗人由酒楼边的桃树想到桃树下的儿女。④桃树是<span class="hl">构造意境的要素</span>，酒楼春景、娇女流泪、儿女行走，这些画面都包含桃树，形成优美的意境。</span></div>
+
+      <div class="subrule">
+        <span class="t">补充细则（评分操作层面）</span>
+        <ol>
+          <li>四点，<span class="hl">每点 1.5 分</span>，共 6 分；答满三点可给 4.5 分，第四点视表述完整度补齐。</li>
+          <li>答“<span class="hl">意义</span>”须落到<span class="hl">象征</span>（家、时光），“<span class="hl">作用</span>”须落到<span class="hl">结构</span>（线索）与<span class="hl">意境</span>（画面）。只答“桃树是诗中反复出现的景物”<span class="hl">不给分</span>。</li>
+          <li>①的关键词是“<span class="hl">我所种</span>”——亲手所种，故为家的标识；若只说“桃树在家旁”，减半。</li>
+          <li>②须点出<span class="hl">对照</span>：“桃今与楼齐”（树长高了）与“我行尚未旋”（人未归）——树长人滞，时光之叹自见。</li>
+          <li>③须写出<span class="hl">推移路径</span>：酒楼→楼东桃树→桃下儿女，一线贯下。只说“桃树贯穿全诗”而路径不明，最多 1 分。</li>
+          <li>④若答“桃树使抽象思念<span class="hl">具象化</span>”“以桃树为纽结，把景、事、情打成一片”，与答案同意，可给满分。</li>
+        </ol>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section class="poem" id="p10">
+  <div class="ph">
+    <div class="tagline">２ ０ ２ １ · 天 津 卷</div>
+    <h2>念奴娇 · 用傅安道和朱希真梅词韵</h2>
+    <div class="by">宋 · 朱熹</div>
+  </div>
+  <p class="intro">落点：<em>梅词画面概括；梅所寄托的理想人格</em>｜另一题属事物形象。朱熹咏梅，不作“疏影横斜”的旧调，通篇只辨一个“真”字——“真香纯白”“真心自保”。</p>
+
+  <h3>原 文 · 随 文 注</h3>
+  <p class="hint">点击带<b>虚线</b>的词语，即在其后就地弹出括号注释；再点一次收起。</p>
+  <div class="origin">
+    <div class="ptitle">上 片</div>
+    <p class="ol">临风一笑，问<span class="n"><span class="w">群芳</span><span class="gl"><i>百花</i></span></span>、谁是真香纯白？</p>
+    <p class="ol">独立<span class="n"><span class="w">无朋</span><span class="gl"><i>没有同伴</i></span></span>，算只有、<span class="n"><span class="w">姑射</span><span class="gl"><i>yè。神话山名，仙人所居，《庄子》谓其神人“肌肤若冰雪”</i></span></span>山头仙客。</p>
+    <p class="ol"><span class="n"><span class="w">绝艳</span><span class="gl"><i>绝世的美艳</i></span></span>谁怜，真心自保，<span class="n"><span class="w">邈</span><span class="gl"><i>远</i></span></span>与<span class="n"><span class="w">尘缘</span><span class="gl"><i>尘世因缘</i></span></span>隔。</p>
+    <p class="ol">天然<span class="n"><span class="w">殊胜</span><span class="gl"><i>特别美好</i></span></span>，<span class="n"><span class="w">不关</span><span class="gl"><i>无关</i></span></span>风露冰雪。</p>
+    <div class="ptitle">下 片</div>
+    <p class="ol">应笑俗李粗桃，无言翻引得、狂蜂轻蝶。</p>
+    <p class="ol"><span class="n"><span class="w">争似</span><span class="gl"><i>怎比得上</i></span></span>黄昏闲弄影，<span class="n"><span class="w">清浅</span><span class="gl"><i>水清而浅。语出林逋“疏影横斜水清浅”</i></span></span>一溪霜月。</p>
+    <p class="ol"><span class="n"><span class="w">画角</span><span class="gl"><i>军中号角，其声凄清</i></span></span>吹残，<span class="n"><span class="w">瑶台</span><span class="gl"><i>仙人所居之处</i></span></span>梦断，<span class="n"><span class="w">直下</span><span class="gl"><i>径直、干脆</i></span></span>成<span class="n"><span class="w">休歇</span><span class="gl"><i>停歇、了结</i></span></span>。</p>
+    <p class="ol">绿阴<span class="n"><span class="w">青子</span><span class="gl"><i>青色的梅子</i></span></span>，莫教容易<span class="n"><span class="w">披折</span><span class="gl"><i>攀折</i></span></span>。</p>
+  </div>
+
+  <h3>白 话 译 文</h3>
+  <div class="trans">
+    <p><b>上片</b>　迎风嫣然一笑，问遍百花：谁才是真正的香、纯然的白？亭亭独立而无伴侣，算来只有姑射山头的仙人。绝世的美艳无人怜惜，只把真心自守，远远地与尘世隔绝。它天生就这般超绝，与风露冰雪并无关系。</p>
+    <p><b>下片</b>　倒该笑那些粗俗的李与桃，默默无言，反倒招来狂蜂轻蝶。怎比得它在黄昏里闲闲弄影，一溪清浅，月照霜天。画角吹到残，瑶台梦已断，干脆就此停歇。待到绿荫结子时，也不要让人轻易攀折。</p>
+  </div>
+
+  <h3>题 目</h3>
+
+  <div class="q">
+    <p class="qno"><b>（1）</b><span>下列对这首词的理解和赏析，不恰当的一项是（3分）</span></p>
+    <p class="op">A．“和”，即和韵，是诗词写作的一种方式。这首词就是朱熹依照傅安道和朱希真梅花词的韵而创作的。</p>
+    <p class="op">B．词的开篇运用拟人手法，并以问句提起，将梅花与“群芳”比较，突出梅花的清香与洁白。</p>
+    <p class="op">C．词中写梅花美艳无比，与姑射山仙人相伴；“风露冰雪”的考验赋予了梅花不同寻常的韵致。</p>
+    <p class="op">D．“画角”“绿阴”数句，写梅花宁愿休歇凋零，也不愿结出青青的梅子而被人折断梅枝。</p>
+  </div>
+
+  <details class="acc">
+    <summary>选择题解析（四个选项逐一辨析）</summary>
+    <div class="dbody">
+      <p><span class="lab">【答案】</span><span class="ok">C</span></p>
+      <p><span class="lab">A　正确。</span>“<span class="hl">和韵</span>”是依他人原词之韵（甚至同韵字、同次序）而作。此题即依<span class="hl">傅安道和朱希真梅词</span>之韵，属和韵中的次韵一路。</p>
+      <p><span class="lab">B　正确。</span>“临风<span class="hl">一笑</span>”以人之情态写梅，是<span class="hl">拟人</span>；“问群芳、谁是<span class="hl">真香纯白</span>”以<span class="hl">问句</span>提起，把梅与百花相较，一“真”一“纯”，正突出其香与白。</p>
+      <p><span class="lab">C　错误。</span>两处皆误。<span class="hl">其一</span>：“算只有、姑射山头仙客”是<span class="hl">以仙喻梅</span>——把梅比作姑射山的神人，并非“梅花与仙人相伴”。<span class="hl">其二</span>：原句明说“天然殊胜，<span class="hl">不关</span>风露冰雪”，即梅之超绝<span class="hl">出于天性、无关外境</span>；选项却说是“风露冰雪的考验赋予了它韵致”，与“不关”二字<span class="hl">正相反</span>。</p>
+      <p><span class="lab">D　正确。</span>“画角吹残，瑶台梦断，直下成休歇”写其在凄清的角声中凋残、仙梦断绝，<span class="hl">宁可就此停歇</span>；“绿阴青子，莫教容易披折”是<span class="hl">叮嘱</span>：纵到结子成阴，也莫教人轻易攀折。解得贴切。</p>
+      <p><span class="lab">【方法提示】</span>此题错项属“<span class="hl">曲解原句中的否定词</span>”：全词的骨力就在“<span class="hl">不关</span>”二字上——梅之高洁<span class="hl">不待</span>冰雪磨砺而成。凡见“不关”“不待”“岂因”一类，须守住其<span class="hl">否定</span>，不可读成“正因为”。</p>
+    </div>
+  </details>
+
+  <div class="qgap"></div>
+
+  <div class="q">
+    <p class="qno"><b>（2）</b><span>“黄昏闲弄影，清浅一溪霜月”描绘了怎样的画面？（2分）　请指出词人借梅花寄托了怎样的理想人格。（3分）</span></p>
+  </div>
+
+  <details class="acc">
+    <summary>标准答案与补充细则（点击展开）</summary>
+    <div class="dbody">
+      <div class="ansline"><b>画面</b><span>黄昏时分，梅花<span class="hl">闲展芳姿</span>，月色清凉，倒映在<span class="hl">澄莹的溪水</span>中。描绘了一幅<span class="hl">清雅幽静</span>的画面。</span></div>
+      <div class="ansline"><b>人格</b><span><span class="hl">天性高洁</span>，<span class="hl">保持本心</span>，<span class="hl">特立独行</span>，<span class="hl">不同流俗</span>。</span></div>
+
+      <div class="subrule">
+        <span class="t">补充细则（评分操作层面）</span>
+        <ol>
+          <li>画面题 2 分，分两处给：<span class="hl">描述 1 分＋氛围 1 分</span>。只把字面译一遍而不作氛围概括，最多 1 分。</li>
+          <li>描述须含三要素：<span class="hl">时间（黄昏、月夜）</span>、<span class="hl">梅（弄影、芳姿）</span>、<span class="hl">溪与月（清浅一溪、霜月）</span>。漏“月”而只说“溪水清浅”，扣 1 分。</li>
+          <li>氛围词可作“清雅幽静”“清幽淡雅”“空灵澄澈”，意思相近皆可；说“热闹明丽”“雄浑壮阔”<span class="hl">不给分</span>。</li>
+          <li>人格题 3 分，四点（<span class="hl">天性高洁、保持本心、特立独行、不同流俗</span>）答出<span class="hl">三点即满分</span>，不必四点俱全。</li>
+          <li>每点须<span class="hl">挂住原句</span>：“保持本心”对“真心自保”，“特立独行”对“独立无朋”，“不同流俗”对“邈与尘缘隔”“应笑俗李粗桃”，“天性高洁”对“天然殊胜，不关风露冰雪”。纯作抽象概括而不及原句，<span class="hl">最多 2 分</span>。</li>
+          <li>答“孤高自守、不媚世俗”与答案意近，可给满分；答“思念故国”“怀才不遇”属<span class="hl">政治比附</span>，不给分。</li>
+        </ol>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section class="poem" id="p11">
+  <div class="ph">
+    <div class="tagline">补 充 篇 · 双 诗 比 较</div>
+    <h2>送友人游蜀 · 送人入蜀</h2>
+    <div class="by">唐 · 贾岛 ／ 李频</div>
+  </div>
+  <p class="intro">落点：<em>两诗尾联均以地名作结，功能不同</em>。贾诗以“岷江”之景结，是<em>以景结情</em>；李诗以“临邛”之典结，是<em>用典劝诫</em>。同是地名，一在写景，一在叙事，比较鉴赏的考点正在这里。</p>
+
+  <h3>原 文 · 随 文 注</h3>
+  <p class="hint">点击带<b>虚线</b>的词语，即在其后就地弹出括号注释；再点一次收起。</p>
+  <div class="origin">
+    <div class="ptitle">送 友 人 游 蜀　　贾 岛</div>
+    <p class="ol"><span class="n"><span class="w">万岑</span><span class="gl"><i>cén，万重山峰</i></span></span>深<span class="n"><span class="w">积翠</span><span class="gl"><i>层叠的苍翠之色</i></span></span>，路向此中难。</p>
+    <p class="ol">欲暮多<span class="n"><span class="w">羁思</span><span class="gl"><i>羁旅之思</i></span></span>，<span class="n"><span class="w">因高</span><span class="gl"><i>登上高处</i></span></span>莫远看。</p>
+    <p class="ol"><span class="n"><span class="w">卓家</span><span class="gl"><i>卓文君家，其父卓王孙为蜀郡巨商</i></span></span>人寂寞，<span class="n"><span class="w">扬子</span><span class="gl"><i>扬雄，蜀郡成都人，西汉文学家</i></span></span>业<span class="n"><span class="w">凋残</span><span class="gl"><i>衰落零落</i></span></span>。</p>
+    <p class="ol">惟有岷江水，<span class="n"><span class="w">悠悠</span><span class="gl"><i>绵长不尽的样子</i></span></span>带月寒。</p>
+    <div class="ptitle">送 人 入 蜀　　李 频</div>
+    <p class="ol">天际<span class="n"><span class="w">蜀门</span><span class="gl"><i>剑门关，入蜀的门户</i></span></span>开，西看举别杯。</p>
+    <p class="ol">何人不<span class="n"><span class="w">异礼</span><span class="gl"><i>特别的礼遇，另眼相看</i></span></span>，<span class="n"><span class="w">上客</span><span class="gl"><i>尊贵的客人</i></span></span>自<span class="n"><span class="w">怀才</span><span class="gl"><i>怀有才学</i></span></span>。</p>
+    <p class="ol">花间<span class="n"><span class="w">青林</span><span class="gl"><i>青翠的树林</i></span></span>发，<span class="n"><span class="w">烟和</span><span class="gl"><i>烟霭与……相和</i></span></span>绿水来。</p>
+    <p class="ol"><span class="n"><span class="w">临邛</span><span class="gl"><i>qióng，蜀地县名，卓文君当垆卖酒处</i></span></span>行乐处，莫到<span class="n"><span class="w">白头</span><span class="gl"><i>年老</i></span></span>归。</p>
+  </div>
+
+  <h3>白 话 译 文</h3>
+  <div class="trans">
+    <p><b>送友人游蜀</b>　万重山峦层层叠叠，积着深深的苍翠；入蜀的路，就从这中间穿过去，其难可知。天色将暮，羁旅之思最盛；既然登在高处，就不要远望了——望远只会更添愁。卓文君的家早已寂寞无闻，扬雄的旧业也已凋零残败。只有那岷江之水，悠悠不尽，带着一脉月色，寒凉透人。</p>
+    <p><b>送人入蜀</b>　天边蜀地的门户敞开着，我向西望着你，举起送别的酒杯。谁不对你另眼相看呢？你这位上客，自有过人的才华。想象你到蜀中，花在青林之间开放，烟霭与绿水相和而来。临邛本是行乐之地——可别在那里耽到白头才回来。</p>
+  </div>
+
+  <h3>题 目</h3>
+
+  <div class="q">
+    <p class="qno"><b>15</b><span>下列对两首诗的理解和赏析，不正确的一项是（3分）</span></p>
+    <p class="op">A．贾诗首联写万重山峦苍翠叠翠，点出友人入蜀行路之难；李诗颈联写花林烟水，虚想友人入蜀后路途所见。</p>
+    <p class="op">B．贾诗颔联捕捉特定时空的心理感受，细腻写出远行者的心境；李诗颔联赞美友人的才学并预判其美好前程。</p>
+    <p class="op">C．李诗更像是一篇得体、客套的“赠言”，缺少贾诗发自内心的担忧，就与友人关系而言，贾岛显得更亲近。</p>
+    <p class="op">D．两首都是五言律诗，贾诗晦涩清苦，李诗明快爽朗，通过多种方式来寄托情意，含蓄传递赠别的复杂心情。</p>
+  </div>
+
+  <details class="acc">
+    <summary>选择题解析（四个选项逐一辨析）</summary>
+    <div class="dbody">
+      <p><span class="lab">【答案】</span><span class="ok">D</span></p>
+      <p><span class="lab">A　正确。</span>“万岑深积翠，路向此中难”以<span class="hl">山深林密</span>写“难”字，是<span class="hl">行路之难</span>；李诗“花间青林发，烟和绿水来”是<span class="hl">未至而先想</span>——友人尚在途中，景出于<span class="hl">虚想</span>，解得准确。</p>
+      <p><span class="lab">B　正确。</span>“<span class="hl">欲暮</span>”是时，“<span class="hl">因高</span>”是地，“多羁思”“莫远看”是情——时空与心境<span class="hl">三者合成</span>，正是“捕捉特定时空的心理感受”。李诗“何人不异礼，上客自怀才”是<span class="hl">赞其才</span>，也<span class="hl">预判其受礼遇</span>。</p>
+      <p><span class="lab">C　正确。</span>李诗通篇是<span class="hl">得体的话</span>（“何人”“上客”），属赠别场面的<span class="hl">客套</span>；贾诗则直说“路向此中难”“莫远看”，是<span class="hl">真心担忧</span>。一疏一亲，比较成立。</p>
+      <p><span class="lab">D　错误。</span>判在“<span class="hl">贾诗晦涩清苦</span>”一句。贾岛固有“郊寒岛瘦”之称，但<span class="hl">此诗并不晦涩</span>：语言平实，“路向此中难”“因高莫远看”“莫到白头归”皆<span class="hl">明白如话</span>，情调是<span class="hl">低沉内敛</span>，不是僻涩。以诗人的<span class="hl">一贯风格</span>代替<span class="hl">本诗实际</span>，是此题的设错处。</p>
+      <p><span class="lab">【方法提示】</span>“风格评语”类选项最易失守。<span class="hl">作家风格 ≠ 每首作品</span>：贾岛有僻涩之作，也有平易之作；李贺有奇诡之作，也有清丽之作。凡见“某某诗风晦涩／绮丽／豪放”一类断语，须先回文本<span class="hl">验一句</span>：这句话读得懂吗？读得懂，就不晦涩。</p>
+    </div>
+  </details>
+
+  <div class="qgap"></div>
+
+  <div class="q">
+    <p class="qno"><b>16</b><span>两诗尾联均以地名作结，但表情达意的功能并不相同，请结合内容简要分析。（6分）</span></p>
+  </div>
+
+  <details class="acc">
+    <summary>标准答案与补充细则（点击展开）</summary>
+    <div class="dbody">
+      <div class="ansline"><b>答案</b><span>贾诗中，“<span class="hl">岷江</span>”作为<span class="hl">意象</span>入句，目的在<span class="hl">以景结情</span>，通过月下寒江渲染凄凉氛围，寄寓对友人<span class="hl">绵延的牵挂</span>；李诗中，“<span class="hl">临邛</span>”作为<span class="hl">历史典故</span>入句，目的在引出关联性事件，借此<span class="hl">劝诫友人不要安于享乐</span>，寄寓<span class="hl">勉励与期许</span>。</span></div>
+
+      <div class="subrule">
+        <span class="t">评分参考</span>
+        <ol>
+          <li>每写出一点给 3 分。意思答对即可。如有其他答案，只要言之成理，可酌情赋分。</li>
+        </ol>
+      </div>
+
+      <div class="subrule">
+        <span class="t">补充细则（评分操作层面）</span>
+        <ol>
+          <li>每点 3 分，须“<span class="hl">地名＋手法＋表情功能</span>”三层俱全：只说“以地名作结，含蓄不尽”<span class="hl">不给分</span>。</li>
+          <li>贾诗须答出“<span class="hl">以景结情</span>”（或“以景语收束，情在景中”），并点出“<span class="hl">月下寒江</span>”的<span class="hl">凄寒</span>与牵挂的<span class="hl">绵长</span>（“悠悠”既是水之长，也是情之长）。答“用典”<span class="hl">不给分</span>——岷江是实景，非典。</li>
+          <li>李诗须答出“<span class="hl">用典</span>（以历史故实入句）”，并落回卓文君当垆<span class="hl">行乐</span>事，指出其<span class="hl">劝诫</span>之意：勿安于享乐、勿白头方归；同时<span class="hl">勉励期许</span>（“上客自怀才”，当早立功业、早归）。只答“劝他早归”，少一层，<span class="hl">扣 1 分</span>。</li>
+          <li>若答“贾诗以<span class="hl">自然地理</span>作结，李诗以<span class="hl">人文典故</span>作结”，能说明二者性质之别，可作满分表述。</li>
+          <li>“临邛”若只作地名处理（不知卓文君典），该点<span class="hl">最多 1 分</span>；“岷江”若解作“友人将到之地”，亦须补出“以景结情”方给满分。</li>
+          <li>答“两诗都借地名表达不舍”属<span class="hl">笼统同化</span>，未作区分，<span class="hl">最多 2 分</span>。</li>
+        </ol>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section class="poem" id="p12">
+  <div class="ph">
+    <div class="tagline">２ ０ ２ ５ · 深 二 模</div>
+    <h2>江上（二首）</h2>
+    <div class="by">宋 · 王安石</div>
+  </div>
+  <p class="intro">作于王安石变法失利、辞去相位退居金陵之后，一日游长江有感而作。落点：<em>两诗虽同题，主旨与情感完全不同</em>。其一写离情，以景衬情、化虚为实；其二写江行所见，景中寓理。同题而两路，正是比较鉴赏的入口。</p>
+
+  <h3>原 文 · 随 文 注</h3>
+  <p class="hint">点击带<b>虚线</b>的词语，即在其后就地弹出括号注释；再点一次收起。</p>
+  <div class="origin">
+    <div class="ptitle">江 上（一）</div>
+    <p class="ol">江水<span class="n"><span class="w">漾</span><span class="gl"><i>吹过；水波荡漾</i></span></span>西风，江花<span class="n"><span class="w">脱</span><span class="gl"><i>脱下、褪去</i></span></span>晚红。</p>
+    <p class="ol">离情<span class="n"><span class="w">被</span><span class="gl"><i>让</i></span></span><span class="n"><span class="w">横笛</span><span class="gl"><i>横吹的笛子，此指笛声</i></span></span>，吹过乱山东。</p>
+    <div class="ptitle">江 上（二）</div>
+    <p class="ol">江北<span class="n"><span class="w">秋阴</span><span class="gl"><i>秋日浓重的阴云</i></span></span>一半开，<span class="n"><span class="w">晚云</span><span class="gl"><i>一作“晓云”</i></span></span>含雨却<span class="n"><span class="w">低徊</span><span class="gl"><i>指浓厚的乌云缓慢移动（徊，一作“回”）</i></span></span>。</p>
+    <p class="ol">青山<span class="n"><span class="w">缭绕</span><span class="gl"><i>回环旋转</i></span></span>疑无路，忽见千帆<span class="n"><span class="w">隐映</span><span class="gl"><i>隐隐地显现出</i></span></span>来。</p>
+  </div>
+
+  <h3>白 话 译 文</h3>
+  <div class="trans">
+    <p><b>江上（一）</b>　江面上吹过一阵西风，浩渺的江水一层层荡漾开去；江岸上晚开的红花褪去了红妆，残红在夕照里纷纷飘落。满怀的离情被那一声声横笛吹送着，一路越过乱山的东边——船已行远，蓦然回望，分别的渡口再也望不见了。</p>
+    <p><b>江上（二）</b>　大江北面，秋天浓重的云幕已被撕开一半，露出一抹染着晚霞的晴空；向晚的云含着雨意，沉甸甸地、缓缓地在斜阳中移动徘徊。远处重重叠叠的青山回环盘旋，似乎要挡住江水的去路；船一转弯，眼前又见无尽的江水，江上成片的白帆正隐隐约约地迎面而来。</p>
+  </div>
+
+  <h3>题 目</h3>
+
+  <div class="q">
+    <p class="qno"><b>21</b><span>下列对这两首诗的理解和赏析，不正确的一项是（3分）</span></p>
+    <p class="op">A．《江上》（一）中“江水漾西风，江花脱晚红”两句描写诗人江上行舟所见：江水在风中荡漾着粼粼的微波，江花纷纷飘着落瓣，一股秋天肃杀的气息扑面而来。</p>
+    <p class="op">B．《江上》（二）中“晚云含雨却低徊”一句，将黄昏时的云霞写活了：“低徊”本来指人的徘徊沉思，这里却用来表现含雨的暮云低垂而缓慢地移动，情趣横生。</p>
+    <p class="op">C．《江上》（二）中三、四两句写江行的特殊感受，景中有情，蕴深邃哲理于寻常景物中；陆游“山穷水尽疑无路，柳暗花明又一村”与这两句意境有异曲同工之妙。</p>
+    <p class="op">D．《江上》（二）一诗意象丰富，有秋阴，有含雨的晚云，有青山和江上影影绰绰的风帆；诗人摄取了各种近景，为我们勾勒出秋江暮云图和青山帆影图，雄健豪迈。</p>
+  </div>
+
+  <details class="acc">
+    <summary>选择题解析（四个选项逐一辨析）</summary>
+    <div class="dbody">
+      <p><span class="lab">【答案】</span><span class="ok">D</span></p>
+      <p><span class="lab">A　正确。</span>“江水漾西风”是西风拂水、波光荡漾；“江花脱晚红”是晚开的江花褪去红妆、纷纷飘落。一写风，一写花，正是<span class="hl">江行所见</span>，秋意肃杀，为下文离情作<span class="hl">铺垫（以景衬情）</span>。</p>
+      <p><span class="lab">B　正确。</span>“<span class="hl">低徊</span>”本写人的徘徊沉思，此处移以写含雨的暮云——低垂缓移、欲落未落，是<span class="hl">拟人（移情于物）</span>，静中有动，故说“写活了”“情趣横生”。</p>
+      <p><span class="lab">C　正确。</span>“青山缭绕疑无路，忽见千帆隐映来”——<span class="hl">疑无路</span>而<span class="hl">忽见帆</span>，眼前一转，境界顿开；<span class="hl">景中有人、景中有意</span>，蕴哲理于寻常景物。陆游“山穷水尽疑无路，柳暗花明又一村”同为“疑—见”的转折，故说<span class="hl">异曲同工</span>。</p>
+      <p><span class="lab">D　错误。</span>两处误判。<span class="hl">其一</span>：“近景”应为“<span class="hl">远景</span>”——秋阴、含雨晚云、缭绕青山、隐映帆影，摄取的全是<span class="hl">远景</span>；正因取远景，画面才半明半暗、空明幽淡。<span class="hl">其二</span>：“雄健豪迈”应为“<span class="hl">悠然淡远</span>”——物象虽大，意境却是幽远淡雅，与雄健豪迈相反。</p>
+      <p><span class="lab">【方法提示】</span>此题错项属“<span class="hl">视角与风格误判</span>”。要记住：<span class="hl">物象大 ≠ 风格雄</span>。判断风格，要看你<span class="hl">站在哪里看、看得清不清</span>：此诗处处是“半开”“隐映”“疑”，看得模糊、取得遥远，所以是淡远，不是雄健。</p>
+    </div>
+  </details>
+
+  <div class="qgap"></div>
+
+  <div class="q">
+    <p class="qno"><b>22</b><span>两首诗虽同题，但所表达的主旨与情感完全不同。请作具体分析。</span></p>
+  </div>
+
+  <details class="acc">
+    <summary>标准答案与补充细则（点击展开）</summary>
+    <div class="dbody">
+      <div class="ansline"><b>答案</b><span>《江上》（一）：虽题为《江上》，其实写的是<span class="hl">离别之情</span>（1分），这种离别之情<span class="hl">被笛声吹着走</span>，深沉而久远；（1分）<br>《江上》（二）：诗歌描写了<span class="hl">泛舟江上所见的景物</span>（1分），在<span class="hl">幽远淡雅</span>的意境中表达诗人<span class="hl">萧散恬淡</span>的心绪（1分），蕴含着<span class="hl">前途遥远，道路无穷</span>的哲理（2分）。</span></div>
+
+      <div class="subrule">
+        <span class="t">补充细则（评分操作层面）</span>
+        <ol>
+          <li>按点给分：第一首 <span class="hl">1＋1</span>，第二首 <span class="hl">1＋1＋2</span>，共 6 分；<span class="hl">两诗不可混答</span>。</li>
+          <li>《江上》（一）须落到“<span class="hl">离别之情</span>”：答“思乡”“怀人”“羁旅之别”皆可；只答“悲秋”“秋景伤人”而未及<span class="hl">离别</span>，<span class="hl">最多 1 分</span>。</li>
+          <li>第二分须点出“<span class="hl">离情被横笛吹送</span>”这一<span class="hl">化虚为实</span>（把无形的离情写成能被风吹笛送之物）；只答“听到笛声很伤感”<span class="hl">只给 1 分</span>。</li>
+          <li>《江上》（二）须“<span class="hl">景—境—理</span>”三层：写景（泛舟所见）1 分，心境（萧散恬淡／幽远淡雅）1 分，哲理（前途遥远、道路无穷）2 分。</li>
+          <li>哲理一层若只答“表达了诗人豁达乐观”“遇到困难会有转机”，<span class="hl">未落到“路”</span>（前途遥远、道路无穷），此层<span class="hl">最多 1 分</span>。</li>
+          <li>若把（二）也说成“离情”“思乡”，该诗<span class="hl">不得分</span>——同题不同旨，正是本题的考点。</li>
+          <li>可用术语：“<span class="hl">以景衬情</span>”“<span class="hl">化虚为实</span>”“<span class="hl">景中寓理</span>”；须与具体诗句对应，空列术语不判分。</li>
+        </ol>
+      </div>
+    </div>
+  </details>
+
+  <div class="qgap"></div>
+
+  <details class="acc">
+    <summary>作品鉴赏（据百科整理，点击展开）</summary>
+    <div class="dbody">
+      <p><span class="lab">《江上》（一）</span>全诗扣住江上特有的秋景——西风、寒江、落红、笛声，从<span class="hl">视觉与听觉</span>两面着笔。一二句写景，目的不在再现秋色，而在<span class="hl">以景衬情</span>：西风起愁，江水绵长，落红无数，皆带上浓浓的感情色彩。三四句题旨陡出：“离情被横笛，吹过乱山东。”离情本无形，诗人却让它被笛声吹着走，这是<span class="hl">化虚为实</span>。刘逸生解释说：诗人刚与亲人分手，船向远方行去，笛声呜呜咽咽、久久不停，蓦然抬头，船已转到乱山以东，适才分别的渡口都望不见了。李白《春夜洛城闻笛》“谁家玉笛暗飞声，散入春风满洛城”自然明畅，王诗则刻意锻炼，让句子显出<span class="hl">不寻常的曲折</span>。</p>
+      <p><span class="lab">《江上》（二）</span>王安石晚年寓居金陵钟山，“诵诗说佛”（苏轼语），追求心境的宁静，绝句多<span class="hl">雅丽工致、萧散恬淡</span>。此诗写泛舟所见：秋阴、云雨、青山、帆影，物象开阔宏大，境界却不是雄健豪迈，而是<span class="hl">空明幽淡</span>，关键在一个“<span class="hl">远</span>”字——摄取的全是远景。“一半开”见光线并不太亮，“含雨”“低徊”见云不璀璨明艳，画面<span class="hl">半明半暗、神光离合</span>，故<span class="hl">幽远淡雅</span>成了基调。“低徊”本指人的徘徊沉思，移以写云的缓慢移动，静中有动，<span class="hl">情趣横生</span>。三四句由云转山：青山纠结盘曲似挡去路，远处帆影忽隐忽现，正告诉人<span class="hl">前途遥远、道路无穷</span>；景中有人、景中有意，<span class="hl">蕴哲理于寻常景物</span>。陆游“山重水复疑无路，柳暗花明又一村”即由此生发。其深层意蕴不在屈从阴暗，而在<span class="hl">反抗阴暗</span>——借山光水色的变化寄寓某种人生哲学、政治哲学。</p>
+      <p><span class="lab">比较</span>同题而异旨：其一<span class="hl">情</span>胜，以离情为主，景为情设；其二<span class="hl">理</span>胜，以江行为线，景中寓理。其一收于“望不见”，情在言外；其二收于“忽见帆”，理在转身之间。</p>
+    </div>
+  </details>
+</section>
+
+<section class="poem" id="p13">
+  <div class="ph">
+    <div class="tagline">晚 测 题 · 古 诗 鉴 赏</div>
+    <h2>送古壶与人</h2>
+    <div class="by">宋 · 赵师秀</div>
+  </div>
+  <p class="intro">落点：<em>托物赠人——古壶与高人的“形神对应”</em>。咏物诗写到赠人，考的就不只是“物是什么”，而是“物何以配得上此人”。</p>
+
+  <h3>原 文 · 随 文 注</h3>
+  <p class="hint">点击带<b>虚线</b>的词语，即在其后就地弹出括号注释；再点一次收起。</p>
+  <div class="origin">
+    <p class="ol">小壶<span class="n"><span class="w">纯素</span><span class="gl"><i>纯质朴素，无装饰</i></span></span>无<span class="n"><span class="w">文采</span><span class="gl"><i>花纹彩饰</i></span></span>，<span class="n"><span class="w">验</span><span class="gl"><i>查验、鉴定</i></span></span>是<span class="n"><span class="w">殷商</span><span class="gl"><i>商朝，殷为其后期都城</i></span></span>物至今。</p>
+    <p class="ol">损处怕教<span class="n"><span class="w">凡手</span><span class="gl"><i>凡俗之手</i></span></span>触，铸时应有<span class="n"><span class="w">吉星临</span><span class="gl"><i>吉星照临</i></span></span>。</p>
+    <p class="ol">久藏厚土<span class="n"><span class="w">金声尽</span><span class="gl"><i>钟鼎之属的金石之声已失</i></span></span>，<span class="n"><span class="w">微贮</span><span class="gl"><i>稍稍注入</i></span></span>清泉<span class="n"><span class="w">翠色深</span><span class="gl"><i>泛出深润的翠色</i></span></span>。</p>
+    <p class="ol">持赠高人<span class="n"><span class="w">安几席</span><span class="gl"><i>安放在几案坐席之上，指珍藏</i></span></span>，为<span class="n"><span class="w">勾</span><span class="gl"><i>勾引、引发</i></span></span>古意入新吟。</p>
+  </div>
+
+  <h3>白 话 译 文</h3>
+  <div class="trans">
+    <p>小小一只壶，纯质朴素，没有花纹彩饰；经查验，是殷商时的古物，一直传到今天。有缺损的地方，生怕被凡俗之手触碰；铸造它的时候，想必有吉星照临。</p>
+    <p>久埋在厚土之中，敲起来已没有钟鼎般的金石之声；稍稍注进清泉，便泛出深润的翠色。把它赠给高人，安放在几案之上，为的是勾引出他的怀古之意，写入新的诗篇。</p>
+  </div>
+
+  <h3>题 目</h3>
+
+  <div class="q">
+    <p class="qno"><b>23</b><span>下列对这首诗的理解和赏析，不正确的一项是（3分）</span></p>
+    <p class="op">A．首联写古壶的外观与年代，有意突出古壶之“古”，并与“今”拉开距离。</p>
+    <p class="op">B．诗人猜想铸壶之时天降祥瑞，与屈原写的“摄提贞于孟陬兮”有相通之处。</p>
+    <p class="op">C．第三联上句表现古壶遭遇不幸，下句描写古壶依然美丽，前后形成了反差。</p>
+    <p class="op">D．诗人希望古壶能够得到高人的赏爱，并表达想将怀古之情写入新诗的愿望。</p>
+  </div>
+
+  <details class="acc">
+    <summary>选择题解析（四个选项逐一辨析）</summary>
+    <div class="dbody">
+      <p><span class="lab">【答案】</span><span class="ok">D</span></p>
+      <p><span class="lab">A　正确。</span>“<span class="hl">纯素无文采</span>”写其外观朴实无华，“<span class="hl">殷商物至今</span>”点明年代久远——一“古”一“今”，距离自见。</p>
+      <p><span class="lab">B　正确。</span>“铸时应有吉星临”是<span class="hl">诗人揣想</span>其铸造之年天降祥瑞；屈原《离骚》“摄提贞于孟陬兮，惟庚寅吾以降”以<span class="hl">生逢吉日</span>自明不凡，二者都借“吉时吉兆”寄意，可谓相通。</p>
+      <p><span class="lab">C　正确。</span>上句“损处怕教凡手触”写其<span class="hl">有损、遭不幸</span>（且恐被俗人轻慢）；下句“微贮清泉翠色深”写注泉之后翠色深润，<span class="hl">美质仍在</span>。一损一美，反差分明。</p>
+      <p><span class="lab">D　错误。</span>尾联“持赠高人安几席，为勾古意入<span class="hl">新吟</span>”——古壶送入高人几席，是要<span class="hl">勾引高人的古意、入于高人的新诗</span>；“新吟”的<span class="hl">主语是高人</span>，不是诗人自己。选项把“高人将有所作”说成“诗人想将怀古之情写入新诗”，<span class="hl">主语换了人</span>。</p>
+      <p><span class="lab">【方法提示】</span>又是“<span class="hl">主语偷换</span>”。凡尾联出现“赠”“寄”“示”一类，要看<span class="hl">诗是写给谁的、事落在谁身上</span>：赠人之作，结句的“新吟”“新诗”多半是<span class="hl">受赠者</span>的，不是作者的。</p>
+    </div>
+  </details>
+
+  <div class="qgap"></div>
+
+  <div class="q">
+    <p class="qno"><b>24</b><span>与“宝剑赠英雄”类似，诗人特意将古壶赠与高人。请结合“高人”这一身份特征，分析其可能的原因。（6分）</span></p>
+  </div>
+
+  <details class="acc">
+    <summary>标准答案与补充细则（点击展开）</summary>
+    <div class="dbody">
+      <div class="ansline"><b>答案</b><span>（1）古壶外观<span class="hl">古朴，年代古老</span>，符合高人<span class="hl">高雅脱俗的品味</span>。（或：匹配高人类似古代仁者的高风亮节。）<br>（2）古壶<span class="hl">出身不凡而易遭凡人损毁</span>，契合高人<span class="hl">气质高贵、不合流俗</span>的形象。<br>（3）古壶<span class="hl">遭受不幸而美质不变</span>，与高人<span class="hl">坚贞高洁</span>的品性相通。<br>（每点2分，共6分。其他答案言之成理的，亦可酌情给分）</span></div>
+
+      <p><span class="lab">【备注】</span>“纯素无文采”暗用《论语》中“素以为绚”“绘事后素”的典故，意思是“好看的文采，必须建立在美好的质地上”，朱熹将此引申为“礼必以忠信为质，犹绘事必以粉素为先”。</p>
+
+      <div class="subrule">
+        <span class="t">赋分说明</span>
+        <p>题干说与“宝剑赠英雄”类似，“古壶赠高人”，那么要答题的第一步是找出二者的相似点在哪里？题干要求答出要结合“高人”的特点，分析送古壶行为可能性的原因，于是题目的答题要点应是：<span class="hl">物与人的形象特点如何对应</span>。而不能想当然去曲解题意去答，为什么要送礼（古壶）？</p>
+        <ol>
+          <li>第一点：围绕第一联，古壶的外观和年代，答出古壶具有“<span class="hl">古朴</span>”的特点（1分）。这一特点契合高人高雅脱俗的品味。（或：匹配高人类似古代仁者的高风亮节。）（1分）。</li>
+          <li>第二点：围绕第二联，古壶的特质和铸造，答出古壶具有<span class="hl">易遭凡人损或出身不凡</span>的特点（1分）。这一特点契合（或匹配）高人气质高贵（或不合流俗）的形象（1分）。</li>
+          <li>第三点：围绕第三联，古壶的经历和特性，答出古壶具有<span class="hl">遭受不幸而美质不变</span>的特点（1分）。这一特点契合（或匹配）高人坚贞高洁的品性。（1分）。</li>
+        </ol>
+      </div>
+
+      <div class="subrule">
+        <span class="t">补充细则</span>
+        <ol>
+          <li>答古壶特点，仅直接引用诗句不给分。答送古壶表达诗人对高人的敬佩、赞美、期许、劝勉，希望高人赏识帮助……等用意不给分。如果把古壶理解成作者，古壶的形象特点答对可给分，作者的形象特点不给分，因为题干要求要答对应契合的高人特点。</li>
+          <li>围绕第一联答古壶特点为：年岁悠久可以给1分，对应高人年岁辈分高或社会地位高可以给1分，或答饱经沧桑、阅历丰富可以给1分。答古壶特点为“朴素”、“质朴”可以给1分，对应高人生活平淡、不求繁华可以给1分。若将高人高雅脱俗的品味答成“能看出古壶的好处”、“有看出古壶优点的眼光”等表述，符合对“高人高雅脱俗的品味”的解释，给1分。</li>
+          <li>围绕第二联答对应高人“怀才不遇”不给分。但是若能在围绕第三联古壶“蒙尘美质不变”的特点答出高人历经挫折（或怀才不遇后）而不失气节，给1分，因为重点落在了契合古壶“不变”的特点。</li>
+          <li>错别字：分析古壶或高人特点答案若出现错别字扣1分，最多扣1分。</li>
+        </ol>
+      </div>
+    </div>
+  </details>
+</section>
+
+</div>
+</main>
+
+<script>
+(function(){
+  var items = document.querySelectorAll('.toc-item');
+  var secs  = document.querySelectorAll('section.poem');
+  items.forEach(function(it){
+    it.addEventListener('click', function(){
+      var id = it.getAttribute('data-go');
+      items.forEach(function(x){ x.classList.remove('on'); });
+      secs.forEach(function(s){ s.classList.remove('on'); });
+      it.classList.add('on');
+      var t = document.getElementById(id);
+      if(t){ t.classList.add('on'); }
+      window.scrollTo(0,0);
+    });
+  });
+
+  document.querySelectorAll('.n').forEach(function(n){
+    n.addEventListener('click', function(e){
+      e.stopPropagation();
+      n.classList.toggle('open');
+    });
+  });
+
+  var KEY='jy_fs_v3', BASE=18, MIN=15, MAX=26;
+  var root=document.documentElement, lbl=document.getElementById('fsLabel');
+  var fs=parseFloat(localStorage.getItem(KEY));
+  if(!fs || isNaN(fs)){ fs=BASE; }
+  function apply(){
+    root.style.setProperty('--fs', fs+'px');
+    lbl.textContent = Math.round(fs/BASE*100) + '%';
+  }
+  apply();
+  document.getElementById('inc').addEventListener('click', function(){
+    fs = Math.min(MAX, fs+1); localStorage.setItem(KEY, fs); apply();
+  });
+  document.getElementById('dec').addEventListener('click', function(){
+    fs = Math.max(MIN, fs-1); localStorage.setItem(KEY, fs); apply();
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    fs = BASE; localStorage.setItem(KEY, fs); apply();
+  });
+
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('details').forEach(function(d){ d.open = true; });
+  });
+})();
+</script>
+</body>
+</html>
